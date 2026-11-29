@@ -1,5 +1,26 @@
 ---
-title: "Member 1 First Name & Last Name Initial"
+title: "EDA- Jack Brewer"
+subtitle: "STAT 112- Group 2"
+author: "Jack Brewer"
 ---
 
-Your exploratory data analysis of the team datasets go here.
+```{r}
+library(DataExplorer)
+library(tidyverse)
+
+baseball_full <- read.csv("2023-mlb-statcast-pitchers copy.csv")
+
+baseball <- baseball_full %>%
+  select( last_name..first_name, year, player_age, pitch_hand, in_zone_percent, edge_percent, meatball_percent, woba, p_era, on_base_plus_slg, bb_percent, k_percent, whiff_percent, fastball_avg_speed, fastball_avg_spin, fastball_avg_break_x, fastball_avg_break_z, breaking_avg_speed, breaking_avg_spin, breaking_avg_break_x, breaking_avg_break_z, offspeed_avg_speed, offspeed_avg_spin, offspeed_avg_break_x, offspeed_avg_break_z)
+
+head(baseball)
+
+```
+
+```{r}
+plot_intro(baseball)       
+plot_missing(baseball)      
+plot_histogram(baseball)   
+plot_bar(baseball)         
+plot_correlation(baseball) 
+```
