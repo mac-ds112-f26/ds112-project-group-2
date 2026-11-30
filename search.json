@@ -2,7 +2,7 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Project Title",
+    "title": "The Art of Pitching: An Examination of Various Predictors’ Effects on ERA Among MLB Pitchers",
     "section": "",
     "text": "Your report goes here.\n\n\nCode\n# a test code chunk",
     "crumbs": [
@@ -12,34 +12,89 @@
   {
     "objectID": "eda/eda-member1.html",
     "href": "eda/eda-member1.html",
-    "title": "Member 1 First Name & Last Name Initial",
+    "title": "EDA- Jack Brewer",
     "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "text": "Code\nlibrary(DataExplorer)\nlibrary(tidyverse)\n\nbaseball_full &lt;- read.csv(\"2023-mlb-statcast-pitchers copy.csv\")\n\nbaseball &lt;- baseball_full %&gt;%\n  select( last_name..first_name, year, player_age, pitch_hand, in_zone_percent, edge_percent, meatball_percent, woba, p_era, on_base_plus_slg, bb_percent, k_percent, whiff_percent, fastball_avg_speed, fastball_avg_spin, fastball_avg_break_x, fastball_avg_break_z, breaking_avg_speed, breaking_avg_spin, breaking_avg_break_x, breaking_avg_break_z, offspeed_avg_speed, offspeed_avg_spin, offspeed_avg_break_x, offspeed_avg_break_z)\n\nhead(baseball)\n\n\n  last_name..first_name year player_age pitch_hand in_zone_percent edge_percent\n1         Greinke, Zack 2023         39          R            49.0         42.4\n2     Verlander, Justin 2023         40          R            50.7         44.8\n3            Hill, Rich 2023         43          L            52.5         43.5\n4       Morton, Charlie 2023         39          R            45.2         41.2\n5         Scherzer, Max 2023         38          R            50.9         43.9\n6           Lynn, Lance 2023         36          R            47.6         42.3\n  meatball_percent  woba p_era on_base_plus_slg bb_percent k_percent\n1              7.8 0.332  5.06            0.779        3.9      16.4\n2              8.1 0.284  3.22            0.652        6.7      21.5\n3              8.3 0.359  5.41            0.838        8.8      19.5\n4              6.7 0.318  3.64            0.715       11.6      25.6\n5              7.5 0.298  3.77            0.689        7.2      28.0\n6              6.8 0.347  5.73            0.812        8.3      23.6\n  whiff_percent fastball_avg_speed fastball_avg_spin fastball_avg_break_x\n1          17.3               89.0              2262                 -5.3\n2          22.5               94.3              2428                 -8.0\n3          19.3               86.8              2230                  4.4\n4          32.2               93.8              2313                -11.8\n5          28.6               92.8              2367                 -8.6\n6          28.7               91.2              2441                 -2.8\n  fastball_avg_break_z breaking_avg_speed breaking_avg_spin\n1                -22.3               76.4              2442\n2                -12.2               83.1              2602\n3                -22.8               71.8              2594\n4                -21.7               82.3              3088\n5                -17.7               80.3              2477\n6                -22.6               81.8              2488\n  breaking_avg_break_x breaking_avg_break_z offspeed_avg_speed\n1                 12.7                -50.2               86.5\n2                  5.5                -43.8               85.2\n3                -17.3                -63.8               83.0\n4                 13.6                -48.3               86.0\n5                  8.3                -46.1               83.8\n6                  9.4                -42.7               84.9\n  offspeed_avg_spin offspeed_avg_break_x offspeed_avg_break_z\n1              1758                -13.2                -32.1\n2              1824                -15.4                -28.9\n3              1628                 12.1                -33.6\n4              2131                -17.2                -36.7\n5              1365                -14.4                -36.1\n6              1804                -14.1                -31.7\n\n\n\n\nCode\nplot_intro(baseball)       \n\n\n\n\n\n\n\n\n\nCode\nplot_missing(baseball)      \n\n\n\n\n\n\n\n\n\nCode\nplot_histogram(baseball)   \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nplot_bar(baseball)         \n\n\n\n\n\n\n\n\n\nCode\nplot_correlation(baseball)",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Member 1 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>EDA- Jack Brewer</span>"
     ]
   },
   {
     "objectID": "eda/eda-member2.html",
     "href": "eda/eda-member2.html",
-    "title": "Member 2 First Name & Last Name Initial",
+    "title": "Ben B",
     "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "text": "Know the data\nThis EDA uses the cleaned Statcast pitcher data (data/processed/pitchers_2016_2023.csv, made by data/clean-data.qmd). Each row is one pitcher in one season, 2016-2023.\nCode\ndim(pitchers)\n\n\n[1] 878 252\n\n\nCode\npitchers |&gt; count(year)\n\n\n# A tibble: 8 × 2\n   year     n\n  &lt;dbl&gt; &lt;int&gt;\n1  2016   125\n2  2017   119\n3  2018   121\n4  2019   108\n5  2020   101\n6  2021    99\n7  2022   105\n8  2023   100\n\n\nCode\npitchers |&gt;\n  select(p_era, fastball_avg_speed, fastball_avg_spin, whiff_percent,\n         k_percent, bb_percent, ip, player_age) |&gt;\n  summary()\n\n\n     p_era       fastball_avg_speed fastball_avg_spin whiff_percent  \n Min.   :1.630   Min.   :82.90      Min.   :1859      Min.   :12.50  \n 1st Qu.:3.380   1st Qu.:90.90      1st Qu.:2129      1st Qu.:21.30  \n Median :4.030   Median :92.30      Median :2234      Median :24.00  \n Mean   :4.074   Mean   :92.29      Mean   :2233      Mean   :24.35  \n 3rd Qu.:4.688   3rd Qu.:93.90      3rd Qu.:2329      3rd Qu.:26.98  \n Max.   :7.020   Max.   :98.90      Max.   :2819      Max.   :40.70  \n   k_percent       bb_percent           ip           player_age  \n Min.   :10.40   Min.   : 2.000   Min.   : 41.67   Min.   :21.0  \n 1st Qu.:18.93   1st Qu.: 6.100   1st Qu.:130.00   1st Qu.:26.0  \n Median :21.75   Median : 7.400   Median :155.67   Median :28.0  \n Mean   :22.40   Mean   : 7.521   Mean   :149.81   Mean   :28.7  \n 3rd Qu.:25.57   3rd Qu.: 8.800   3rd Qu.:179.67   3rd Qu.:31.0  \n Max.   :41.10   Max.   :17.900   Max.   :230.00   Max.   :45.0",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ben B</span>"
     ]
   },
   {
-    "objectID": "eda/eda-member3.html",
-    "href": "eda/eda-member3.html",
-    "title": "Member 3 First Name & Last Name Initial",
+    "objectID": "eda/eda-member2.html#know-the-data",
+    "href": "eda/eda-member2.html#know-the-data",
+    "title": "Ben B",
     "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "text": "NoteReflection\n\n\n\n\nThere are 878 pitcher-seasons but only 327 different pitchers, because most pitchers appear in several seasons (59 appear in 5 or more, and one appears in 8). The rows are not independent.\nEach season only includes the top ~100 to 125 pitchers by innings, so these are regular starters, not all MLB pitchers.\nERA ranges from 1.63 to 7.02, with a median of about 4.03.\nFastball velocity ranges from about 83 to 99 mph, with a median of about 92 mph.\n\n\n\n\nERA and fastball velocity on their own\n\n\nCode\nggplot(pitchers, aes(x = p_era)) +\n  geom_histogram(binwidth = 0.25, color = \"white\") +\n  labs(x = \"ERA\", y = \"Number of pitcher-seasons\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n\nCode\nggplot(pitchers, aes(x = fastball_avg_speed)) +\n  geom_histogram(binwidth = 0.5, color = \"white\") +\n  labs(x = \"Average fastball velocity (mph)\", y = \"Number of pitcher-seasons\") +\n  theme_minimal()",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Member 3 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ben B</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member2.html#research-question-1-velocity-and-era",
+    "href": "eda/eda-member2.html#research-question-1-velocity-and-era",
+    "title": "Ben B",
+    "section": "Research question 1: velocity and ERA",
+    "text": "Research question 1: velocity and ERA\n\n\nCode\nggplot(pitchers, aes(x = fastball_avg_speed, y = p_era)) +\n  geom_point(alpha = 0.3) +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  labs(x = \"Average fastball velocity (mph)\", y = \"ERA\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nCode\ncor(pitchers$fastball_avg_speed, pitchers$p_era)\n\n\n[1] -0.2219543\n\n\nCode\ncoef(lm(p_era ~ fastball_avg_speed, data = pitchers))\n\n\n       (Intercept) fastball_avg_speed \n        11.9793799         -0.0856576 \n\n\n\n\n\n\n\n\nNoteReflection\n\n\n\n\nThere is a weak negative relationship: harder-throwing pitchers have somewhat lower ERA (correlation about -0.22).\nThe slope is about -0.09 ERA per mph, so a pitcher who throws 5 mph harder has an ERA about 0.4 lower on average.\nVelocity only explains about 5% of the variation in ERA, and the points are widely spread, so velocity alone does not decide ERA.\n\n\n\n\nHas velocity changed over time?\n\n\nCode\npitchers |&gt;\n  group_by(year) |&gt;\n  summarize(n = n(),\n            mean_era = mean(p_era),\n            mean_velocity = mean(fastball_avg_speed))\n\n\n# A tibble: 8 × 4\n   year     n mean_era mean_velocity\n  &lt;dbl&gt; &lt;int&gt;    &lt;dbl&gt;         &lt;dbl&gt;\n1  2016   125     4.15          92.0\n2  2017   119     4.25          91.9\n3  2018   121     3.97          92.0\n4  2019   108     4.23          92.1\n5  2020   101     4.05          92.2\n6  2021    99     4.07          92.6\n7  2022   105     3.74          92.7\n8  2023   100     4.11          92.9\n\n\n\n\n\n\n\n\nNoteReflection\n\n\n\n\nAverage fastball velocity rose from about 92.0 mph in 2016 to about 92.9 mph in 2023, while average ERA moves around between about 3.7 and 4.3 with no clear trend.\nSo league-wide velocity going up has not meant ERA going down.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ben B</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member2.html#research-question-2-which-metric-best-predicts-era",
+    "href": "eda/eda-member2.html#research-question-2-which-metric-best-predicts-era",
+    "title": "Ben B",
+    "section": "Research question 2: which metric best predicts ERA?",
+    "text": "Research question 2: which metric best predicts ERA?\nI compare metrics a pitcher controls or produces (not woba or xwoba, which are results against batters and are almost the same thing as ERA).\n\n\nCode\npredictors &lt;- c(\"fastball_avg_speed\", \"fastball_avg_spin\", \"whiff_percent\",\n                \"k_percent\", \"bb_percent\", \"hard_hit_percent\",\n                \"barrel_batted_rate\", \"exit_velocity_avg\", \"f_strike_percent\",\n                \"groundballs_percent\")\n\ncors &lt;- map_dfr(predictors, \\(p) {\n  tibble(metric = p,\n         r = cor(pitchers[[p]], pitchers$p_era, use = \"complete.obs\"))\n}) |&gt;\n  mutate(r_squared = r^2) |&gt;\n  arrange(desc(r_squared))\n\ncors\n\n\n# A tibble: 10 × 3\n   metric                   r r_squared\n   &lt;chr&gt;                &lt;dbl&gt;     &lt;dbl&gt;\n 1 k_percent           -0.536    0.287 \n 2 whiff_percent       -0.444    0.197 \n 3 barrel_batted_rate   0.367    0.135 \n 4 exit_velocity_avg    0.342    0.117 \n 5 hard_hit_percent     0.339    0.115 \n 6 bb_percent           0.280    0.0782\n 7 fastball_avg_spin   -0.225    0.0508\n 8 fastball_avg_speed  -0.222    0.0493\n 9 f_strike_percent    -0.185    0.0341\n10 groundballs_percent -0.136    0.0185\n\n\n\n\nCode\nggplot(cors, aes(x = r, y = fct_reorder(metric, r))) +\n  geom_col() +\n  labs(x = \"Correlation with ERA\", y = NULL) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n\nCode\nggplot(pitchers, aes(x = k_percent, y = p_era)) +\n  geom_point(alpha = 0.3) +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  labs(x = \"Strikeout percentage\", y = \"ERA\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nHow related are the metrics to each other?\n\n\nCode\npitchers |&gt;\n  select(fastball_avg_speed, fastball_avg_spin, whiff_percent, k_percent, bb_percent) |&gt;\n  cor(use = \"complete.obs\") |&gt;\n  round(2)\n\n\n                   fastball_avg_speed fastball_avg_spin whiff_percent k_percent\nfastball_avg_speed               1.00              0.22          0.43      0.46\nfastball_avg_spin                0.22              1.00          0.38      0.44\nwhiff_percent                    0.43              0.38          1.00      0.88\nk_percent                        0.46              0.44          0.88      1.00\nbb_percent                       0.10             -0.03          0.06     -0.07\n                   bb_percent\nfastball_avg_speed       0.10\nfastball_avg_spin       -0.03\nwhiff_percent            0.06\nk_percent               -0.07\nbb_percent               1.00\n\n\n\n\n\n\n\n\nNoteReflection\n\n\n\n\nStrikeout percentage is the best single predictor (correlation about -0.54, explaining about 29% of ERA), followed by whiff percentage (about -0.44, about 20%).\nContact-quality metrics come next: barrel rate (about +0.37), exit velocity (about +0.34) and hard-hit percentage (about +0.34), where higher means worse.\nWalk percentage is positive (about +0.28), and velocity and spin are weaker (both about -0.22), explaining only about 5% each.\nMissing bats and limiting hard contact matter more for ERA than raw stuff like velocity or spin.\nThese are single-variable comparisons, and the metrics overlap (strikeouts and whiffs are closely related, and velocity can help create whiffs), so the table can’t say which metric causes lower ERA. A model with several predictors is a next step.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ben B</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member2.html#research-question-3-expected-vs.-observed-era",
+    "href": "eda/eda-member2.html#research-question-3-expected-vs.-observed-era",
+    "title": "Ben B",
+    "section": "Research question 3: expected vs. observed ERA",
+    "text": "Research question 3: expected vs. observed ERA\nExpected ERA (xera) comes from the Baseball Savant expected-statistics leaderboard and is joined onto the pitcher data in data/clean-data.qmd. era_minus_xera is observed ERA minus expected ERA, so a negative number means the pitcher did better than expected.\n\n\nCode\nggplot(pitchers, aes(x = xera, y = p_era)) +\n  geom_point(alpha = 0.3) +\n  geom_abline(slope = 1, intercept = 0, linetype = \"dashed\") +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  labs(x = \"Expected ERA (xERA)\", y = \"Observed ERA\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nCode\ncor(pitchers$xera, pitchers$p_era)\n\n\n[1] 0.7695964\n\n\nCode\npitchers |&gt;\n  summarize(mean_era = mean(p_era),\n            mean_xera = mean(xera),\n            mean_diff = mean(era_minus_xera),\n            share_era_below_xera = mean(p_era &lt; xera),\n            typical_gap = sqrt(mean(era_minus_xera^2)))\n\n\n# A tibble: 1 × 5\n  mean_era mean_xera mean_diff share_era_below_xera typical_gap\n     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;                &lt;dbl&gt;       &lt;dbl&gt;\n1     4.07      4.27    -0.192                0.626       0.654\n\n\nWho beat or missed their expected ERA the most?\n\n\nCode\npitchers |&gt;\n  arrange(era_minus_xera) |&gt;\n  select(player_name, year, p_era, xera, era_minus_xera) |&gt;\n  head(5)\n\n\n# A tibble: 5 × 5\n  player_name      year p_era  xera era_minus_xera\n  &lt;chr&gt;           &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;          &lt;dbl&gt;\n1 Cease, Dylan     2020  4.01  6.86          -2.85\n2 Kuhl, Chad       2020  4.27  6.69          -2.42\n3 Davies, Zach     2020  2.73  5.13          -2.4 \n4 Walker, Taijuan  2020  2.7   5             -2.3 \n5 Keuchel, Dallas  2020  1.99  4.27          -2.28\n\n\nCode\npitchers |&gt;\n  arrange(desc(era_minus_xera)) |&gt;\n  select(player_name, year, p_era, xera, era_minus_xera) |&gt;\n  head(5)\n\n\n# A tibble: 5 × 5\n  player_name     year p_era  xera era_minus_xera\n  &lt;chr&gt;          &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;          &lt;dbl&gt;\n1 Weaver, Luke    2020  6.58  4.73           1.85\n2 Kikuchi, Yusei  2020  5.17  3.33           1.84\n3 Lyles, Jordan   2020  7.02  5.37           1.65\n4 Heaney, Andrew  2021  5.83  4.38           1.45\n5 Boyd, Matthew   2020  6.71  5.27           1.44\n\n\n\n\n\n\n\n\nNoteReflection\n\n\n\n\nExpected and observed ERA are strongly related (correlation about 0.77), and the points follow the dashed line, so xERA is a reasonable guide to a pitcher’s ERA.\nThe two are far from identical. The typical gap between a pitcher’s ERA and his xERA is about 0.65 runs, which is large compared with the whole spread of ERAs (about 1.6 to 7.0).\nOn average pitchers in this data beat their xERA (mean ERA about 4.07 vs. mean xERA about 4.27), and about 63% of pitcher-seasons (550 of 878) have an ERA below their xERA. One possible reason, which I have not tested, is that this data only includes pitchers with enough innings to stay in the rotation, who may be better than average at preventing runs.\nThe tables show the biggest over- and under-performers. Looking at whether the same pitchers show up again in the next season would tell us whether the gap is skill or luck.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ben B</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member2.html#other-things-i-noticed",
+    "href": "eda/eda-member2.html#other-things-i-noticed",
+    "title": "Ben B",
+    "section": "Other things I noticed",
+    "text": "Other things I noticed\n\n\nCode\npitchers |&gt;\n  group_by(starter) |&gt;\n  summarize(n = n(), mean_era = mean(p_era),\n            mean_velocity = mean(fastball_avg_speed), mean_ip = mean(ip))\n\n\n# A tibble: 2 × 5\n  starter     n mean_era mean_velocity mean_ip\n  &lt;lgl&gt;   &lt;int&gt;    &lt;dbl&gt;         &lt;dbl&gt;   &lt;dbl&gt;\n1 FALSE      13     4.81          91.3    122 \n2 TRUE      865     4.06          92.3    150.\n\n\nCode\npitchers |&gt;\n  group_by(shortened_season) |&gt;\n  summarize(n = n(), mean_era = mean(p_era))\n\n\n# A tibble: 2 × 3\n  shortened_season     n mean_era\n  &lt;lgl&gt;            &lt;int&gt;    &lt;dbl&gt;\n1 FALSE              777     4.08\n2 TRUE               101     4.05\n\n\n\n\n\n\n\n\nNoteReflection\n\n\n\n\nOnly 13 of 878 rows are mostly relievers (fewer than half their games as starts), so there are too few to compare them with starters.\nThe shortened 2020 season has about the same average ERA (about 4.05) as the other seasons (about 4.08), but its pitchers have fewer innings, so single-season numbers are noisier.\nThe 33 pitcher-seasons with no four-seam velocity (sinker and cutter pitchers) are why I used fastball_avg_speed, which covers all fastballs.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ben B</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member2.html#what-this-eda-answers-and-what-is-next",
+    "href": "eda/eda-member2.html#what-this-eda-answers-and-what-is-next",
+    "title": "Ben B",
+    "section": "What this EDA answers and what is next",
+    "text": "What this EDA answers and what is next\n\n\n\n\n\n\nNoteReflection\n\n\n\n\nAnswered: velocity has a weak negative relationship with ERA, strikeout percentage and whiff percentage are the strongest simple predictors, and observed ERA follows expected ERA closely but not exactly (pitchers beat their xERA by about 0.2 runs on average).\nNot answered: which metric matters most after controlling for the others, whether a pitcher’s ERA changes when his own velocity or strikeout rate changes from year to year, and whether beating xERA in one season carries over to the next.\nNext steps: fit a model with several predictors, look within pitchers across seasons (the same pitchers appear repeatedly), and test whether the outperformance of xERA persists.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ben B</span>"
     ]
   },
   {
@@ -50,7 +105,7 @@
     "text": "Preliminary Project Details\nTitle: The Art of Pitching: An Examination of Various Predictors’ Effects on ERA Among MLB Pitchers\nTeam Members: Jack Brewer, Ben Beauvais.\nProject Description:\nPitchers are often told to chase certain metrics in order to improve their overall success (commonly measured in ERA). However, not everyone is told the same thing, leading to pitchers chasing a wide range of metrics such as velocity, spin-rate, command, and whiff rate. Not only are pitchers chasing different metrics, but they can also excel in these metrics without seeing improvements in ERA. The purpose of this project is to gain a better understanding of which metrics show a larger overall effect on ERA, thus giving pitchers a better idea of what they should be focusing on.\n2-3 Broad Research Questions\nInspiration:\nPotential Data Set:\nhttps://huggingface.co/datasets/michaelmallari/mlb-statcast-pitchers?",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal- PM1</span>"
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
     ]
   },
   {
@@ -61,7 +116,7 @@
     "text": "What is the relationship between velocity and era?\nWhich metric is the best predictor of era?\nWhat is the relationship between expected and observed ERA?\n\n\n\nBoth of us were pitchers growing up, and are also pitchers here at Macalester on the baseball team. The inspiration for this project comes from a wealth of personal experience, as well as genuine interest in the topic.",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal- PM1</span>"
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
     ]
   },
   {
@@ -72,7 +127,7 @@
     "text": "Teamwork Details\nCommunication Plan:\n\nWe will communicate through Snapchat and GMail. We will aim to meet every Sunday from 2-4 pm. An appropriate response time for messages is 10 hours.\n\nTeammate Roles:\n\nBen will act as the point of contact for instructor/preceptor communication. Jack will act as the technical lead for the project. Since there are only two of us in the group, we will each be responsible for making sure our code is adhering to the style guide.\n\nConflict Resolution Plan:\n\nSince we are very good friends and rather like-minded, we do not anticipate any major conflict. However, if there is some sort of disagreement, we will try our best to deal with it amongst each other before taking it to the instructor.\n\nRough Implementation Plan:\n11/9- Preliminary Data Upload and Wrangling\n11/16 External Topic Research\n11/30 Data Visualization and Analysis\n12/7 Data Write Up\n12/14- Turn In",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal- PM1</span>"
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
     ]
   },
   {
@@ -83,7 +138,7 @@
     "text": "Source Material:\nThe fallen soldiers of the Russian army: Making datavis organic | jonasoesch.  (n.d.).  Retrieved November 14, 2026 from https://www.jonasoesch.ch/portfolio/russian-soldiers/\nPrompt:\nAs a team, members should study one of the professional reports linked in the Expectation section (or something in a comparable quality) then record their observations about its data story structure, ie, how the report unfolds the story. The analysis should be added to appx/case-study.qmd file. Make sure to cite the referenced resources.\nObservations:\nBen-\n\nTransparency gradients drawn in Figma make some areas denser than others, for example incoming soldiers get denser toward the right.\nThe last section is about tools, saying common tools lack support for randomness and unit visualizations.\nThe page ends with a contact line (email, Bluesky, LinkedIn).\nThere is no separate research question or limitations section, and the page doesn’t discuss uncertainty in the estimates.\n\nJack-\n\nMethod is linked in first paragraph of writing.\nThis write-up is written for someone with prior experience/knowledge in this topic. There isn’t much history given.\nDiscussion of workflow and visualization development is given, including addressing initial limitations.\nFigma-exported viz was modified in Observable.\nTo address randomness and variability deficiencies, multiple layers were added across both platforms.",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Case Study</span>"
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Case Study- PM3</span>"
     ]
   },
   {
@@ -106,17 +161,6 @@
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>D</span>  <span class='chapter-title'>Member 2 First Name & Last Name Initial</span>"
-    ]
-  },
-  {
-    "objectID": "wa/wa-member3.html",
-    "href": "wa/wa-member3.html",
-    "title": "Appendix E — Member 3 First Name & Last Name Initial",
-    "section": "",
-    "text": "Work area to try code",
-    "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Member 3 First Name & Last Name Initial</span>"
     ]
   }
 ]
