@@ -188,7 +188,7 @@ pitchers |>
 -   Expected and observed ERA are strongly related (correlation about 0.77), and the points follow the dashed line, so xERA is a reasonable guide to a pitcher's ERA.
 -   The two are far from identical. The typical gap between a pitcher's ERA and his xERA is about 0.65 runs, which is large compared with the whole spread of ERAs (about 1.6 to 7.0).
 -   On average pitchers in this data beat their xERA (mean ERA about 4.07 vs. mean xERA about 4.27), and about 63% of pitcher-seasons (550 of 878) have an ERA below their xERA. One possible reason, which I have not tested, is that this data only includes pitchers with enough innings to stay in the rotation, who may be better than average at preventing runs.
--   Nine of the ten biggest gaps (five over-performers and five under-performers) are from 2020, and the tenth is from 2021. 2020 was a 60-game season, so these huge gaps are probably small-sample noise. Checking whether the same pitchers beat their xERA again the next season would tell us whether the gap is skill or luck.
+-   The tables show the biggest over- and under-performers. Looking at whether the same pitchers show up again in the next season would tell us whether the gap is skill or luck.
 
 :::
 
