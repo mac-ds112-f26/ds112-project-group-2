@@ -1,5 +1,6 @@
 ---
-title: "Proposal"
+title: "Proposal- PM1"
+subtitle: "STAT 112- Group 2 Project Proposal"
 author: "Jack Brewer, Ben Beauvais"
 ---
 
@@ -11,7 +12,10 @@ author: "Jack Brewer, Ben Beauvais"
 
 **Project Description:**
 
-Pitchers are often told to chase certain metrics in order to improve their overall success (commonly measured in ERA). However, not everyone is told the same thing, leading to pitchers chasing a wide range of metrics such as velocity, spin-rate, command, and whiff rate. Not only are pitchers chasing different metrics, but they can also excel in these metrics without seeing improvements in ERA. The purpose of this project is to gain a better understanding of which metrics show a larger overall effect on ERA, thus giving pitchers a better idea of what they should be focusing on.
+Pitchers are often told to chase certain metrics in order to improve their overall success (commonly measured in ERA).
+However, not everyone is told the same thing, leading to pitchers chasing a wide range of metrics such as velocity, spin-rate, command, and whiff rate.
+Not only are pitchers chasing different metrics, but they can also excel in these metrics without seeing improvements in ERA.
+The purpose of this project is to gain a better understanding of which metrics show a larger overall effect on ERA, thus giving pitchers a better idea of what they should be focusing on.
 
 **2-3 Broad Research Questions**
 
