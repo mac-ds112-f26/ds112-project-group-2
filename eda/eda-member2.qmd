@@ -2,7 +2,8 @@
 title: "Ben B"
 ---
 
-This EDA uses the cleaned Statcast pitcher data (`data/processed/pitchers_2016_2023.csv`, made by `data/clean-data.qmd`). Each row is one pitcher in one season, 2016-2023.
+This EDA uses the cleaned Statcast pitcher data (`data/processed/pitchers_2016_2023.csv`, made by `data/clean-data.qmd`).
+Each row is one pitcher in one season, 2016-2023.
 
 ```{r}
 #| message: false
@@ -20,17 +21,15 @@ pitchers |> count(year)
 
 pitchers |>
   select(p_era, fastball_avg_speed, fastball_avg_spin, whiff_percent,
-         k_percent, bb_percent, ip, player_age) |>
+         k_percent, bb_percent, ip, player_age, meatball_percent) |>
   summary()
 ```
 
 ::: {.callout-note title="Reflection"}
-
--   There are 878 pitcher-seasons but only 327 different pitchers, because most pitchers appear in several seasons (59 appear in 5 or more, and one appears in 8). The rows are not independent.
--   Each season only includes the top ~100 to 125 pitchers by innings, so these are regular starters, not all MLB pitchers.
--   ERA ranges from 1.63 to 7.02, with a median of about 4.03.
--   Fastball velocity ranges from about 83 to 99 mph, with a median of about 92 mph.
-
+- There are 878 pitcher-seasons but only 327 different pitchers, because most pitchers appear in several seasons (59 appear in 5 or more, and one appears in 8). The rows are not independent.
+- Each season only includes the top \~100 to 125 pitchers by innings, so these are regular starters, not all MLB pitchers.
+- ERA ranges from 1.63 to 7.02, with a median of about 4.03.
+- Fastball velocity ranges from about 83 to 99 mph, with a median of about 92 mph.
 :::
 
 ### ERA and fastball velocity on their own
@@ -66,11 +65,9 @@ coef(lm(p_era ~ fastball_avg_speed, data = pitchers))
 ```
 
 ::: {.callout-note title="Reflection"}
-
--   There is a weak negative relationship: harder-throwing pitchers have somewhat lower ERA (correlation about -0.22).
--   The slope is about -0.09 ERA per mph, so a pitcher who throws 5 mph harder has an ERA about 0.4 lower on average.
--   Velocity only explains about 5% of the variation in ERA, and the points are widely spread, so velocity alone does not decide ERA.
-
+- There is a weak negative relationship: harder-throwing pitchers have somewhat lower ERA (correlation about -0.22).
+- The slope is about -0.09 ERA per mph, so a pitcher who throws 5 mph harder has an ERA about 0.4 lower on average.
+- Velocity only explains about 5% of the variation in ERA, and the points are widely spread, so velocity alone does not decide ERA.
 :::
 
 ### Has velocity changed over time?
@@ -84,10 +81,8 @@ pitchers |>
 ```
 
 ::: {.callout-note title="Reflection"}
-
--   Average fastball velocity rose from about 92.0 mph in 2016 to about 92.9 mph in 2023, while average ERA moves around between about 3.7 and 4.3 with no clear trend.
--   So league-wide velocity going up has not meant ERA going down.
-
+- Average fastball velocity rose from about 92.0 mph in 2016 to about 92.9 mph in 2023, while average ERA moves around between about 3.7 and 4.3 with no clear trend.
+- So league-wide velocity going up has not meant ERA going down.
 :::
 
 ## Research question 2: which metric best predicts ERA?
@@ -98,7 +93,7 @@ I compare metrics a pitcher controls or produces (not `woba` or `xwoba`, which a
 predictors <- c("fastball_avg_speed", "fastball_avg_spin", "whiff_percent",
                 "k_percent", "bb_percent", "hard_hit_percent",
                 "barrel_batted_rate", "exit_velocity_avg", "f_strike_percent",
-                "groundballs_percent")
+                "groundballs_percent", "meatball_percent", "edge_percent")
 
 cors <- map_dfr(predictors, \(p) {
   tibble(metric = p,
@@ -137,18 +132,17 @@ pitchers |>
 ```
 
 ::: {.callout-note title="Reflection"}
-
--   Strikeout percentage is the best single predictor (correlation about -0.54, explaining about 29% of ERA), followed by whiff percentage (about -0.44, about 20%).
--   Contact-quality metrics come next: barrel rate (about +0.37), exit velocity (about +0.34) and hard-hit percentage (about +0.34), where higher means worse.
--   Walk percentage is positive (about +0.28), and velocity and spin are weaker (both about -0.22), explaining only about 5% each.
--   Missing bats and limiting hard contact matter more for ERA than raw stuff like velocity or spin.
--   These are single-variable comparisons, and the metrics overlap (strikeouts and whiffs are closely related, and velocity can help create whiffs), so the table can't say which metric causes lower ERA. A model with several predictors is a next step.
-
+- Strikeout percentage is the best single predictor (correlation about -0.54, explaining about 29% of ERA), followed by whiff percentage (about -0.44, about 20%).
+- Contact-quality metrics come next: barrel rate (about +0.37), exit velocity (about +0.34) and hard-hit percentage (about +0.34), where higher means worse.
+- Walk percentage is positive (about +0.28), and velocity and spin are weaker (both about -0.22), explaining only about 5% each.
+- Missing bats and limiting hard contact matter more for ERA than raw stuff like velocity or spin.
+- These are single-variable comparisons, and the metrics overlap (strikeouts and whiffs are closely related, and velocity can help create whiffs), so the table can't say which metric causes lower ERA. A model with several predictors is a next step.
 :::
 
 ## Research question 3: expected vs. observed ERA
 
-Expected ERA (`xera`) comes from the Baseball Savant expected-statistics leaderboard and is joined onto the pitcher data in `data/clean-data.qmd`. `era_minus_xera` is observed ERA minus expected ERA, so a negative number means the pitcher did better than expected.
+Expected ERA (`xera`) comes from the Baseball Savant expected-statistics leaderboard and is joined onto the pitcher data in `data/clean-data.qmd`.
+`era_minus_xera` is observed ERA minus expected ERA, so a negative number means the pitcher did better than expected.
 
 ```{r}
 #| fig-alt: "Scatterplot of observed ERA against expected ERA with a dashed diagonal line and a fitted line. Points follow the diagonal but are widely scattered around it."
@@ -184,12 +178,10 @@ pitchers |>
 ```
 
 ::: {.callout-note title="Reflection"}
-
--   Expected and observed ERA are strongly related (correlation about 0.77), and the points follow the dashed line, so xERA is a reasonable guide to a pitcher's ERA.
--   The two are far from identical. The typical gap between a pitcher's ERA and his xERA is about 0.65 runs, which is large compared with the whole spread of ERAs (about 1.6 to 7.0).
--   On average pitchers in this data beat their xERA (mean ERA about 4.07 vs. mean xERA about 4.27), and about 63% of pitcher-seasons (550 of 878) have an ERA below their xERA. One possible reason, which I have not tested, is that this data only includes pitchers with enough innings to stay in the rotation, who may be better than average at preventing runs.
--   The tables show the biggest over- and under-performers. Looking at whether the same pitchers show up again in the next season would tell us whether the gap is skill or luck.
-
+- Expected and observed ERA are strongly related (correlation about 0.77), and the points follow the dashed line, so xERA is a reasonable guide to a pitcher's ERA.
+- The two are far from identical. The typical gap between a pitcher's ERA and his xERA is about 0.65 runs, which is large compared with the whole spread of ERAs (about 1.6 to 7.0).
+- On average pitchers in this data beat their xERA (mean ERA about 4.07 vs. mean xERA about 4.27), and about 63% of pitcher-seasons (550 of 878) have an ERA below their xERA. One possible reason, which I have not tested, is that this data only includes pitchers with enough innings to stay in the rotation, who may be better than average at preventing runs.
+- The tables show the biggest over- and under-performers. Looking at whether the same pitchers show up again in the next season would tell us whether the gap is skill or luck.
 :::
 
 ## Other things I noticed
@@ -206,19 +198,15 @@ pitchers |>
 ```
 
 ::: {.callout-note title="Reflection"}
-
--   Only 13 of 878 rows are mostly relievers (fewer than half their games as starts), so there are too few to compare them with starters.
--   The shortened 2020 season has about the same average ERA (about 4.05) as the other seasons (about 4.08), but its pitchers have fewer innings, so single-season numbers are noisier.
--   The 33 pitcher-seasons with no four-seam velocity (sinker and cutter pitchers) are why I used `fastball_avg_speed`, which covers all fastballs.
-
+- Only 13 of 878 rows are mostly relievers (fewer than half their games as starts), so there are too few to compare them with starters.
+- The shortened 2020 season has about the same average ERA (about 4.05) as the other seasons (about 4.08), but its pitchers have fewer innings, so single-season numbers are noisier.
+- The 33 pitcher-seasons with no four-seam velocity (sinker and cutter pitchers) are why I used `fastball_avg_speed`, which covers all fastballs.
 :::
 
 ## What this EDA answers and what is next
 
 ::: {.callout-note title="Reflection"}
-
--   **Answered:** velocity has a weak negative relationship with ERA, strikeout percentage and whiff percentage are the strongest simple predictors, and observed ERA follows expected ERA closely but not exactly (pitchers beat their xERA by about 0.2 runs on average).
--   **Not answered:** which metric matters most after controlling for the others, whether a pitcher's ERA changes when his own velocity or strikeout rate changes from year to year, and whether beating xERA in one season carries over to the next.
--   **Next steps:** fit a model with several predictors, look within pitchers across seasons (the same pitchers appear repeatedly), and test whether the outperformance of xERA persists.
-
+- **Answered:** velocity has a weak negative relationship with ERA, strikeout percentage and whiff percentage are the strongest simple predictors, and observed ERA follows expected ERA closely but not exactly (pitchers beat their xERA by about 0.2 runs on average).
+- **Not answered:** which metric matters most after controlling for the others, whether a pitcher's ERA changes when his own velocity or strikeout rate changes from year to year, and whether beating xERA in one season carries over to the next.
+- **Next steps:** fit a model with several predictors, look within pitchers across seasons (the same pitchers appear repeatedly), and test whether the outperformance of xERA persists.
 :::
