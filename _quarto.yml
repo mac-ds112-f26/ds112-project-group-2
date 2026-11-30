@@ -21,7 +21,7 @@ number-depth: 2
 
 
 book:
-  title: "Project Title"
+  title: "The Art of Pitching: An Examination of Various Predictors' Effects on ERA Among MLB Pitchers"
   author: ["Jack B", "Ben B"]
   date: today  # use today to update date published based on last time project was edited
   date-format: full
@@ -63,14 +63,12 @@ book:
       chapters:
         - eda/eda-member1.qmd
         - eda/eda-member2.qmd
-        - eda/eda-member3.qmd
 
   appendices:
   - appx/proposal.qmd
   - appx/case-study.qmd
   - wa/wa-member1.qmd
   - wa/wa-member2.qmd
-  - wa/wa-member3.qmd
 
 
 
