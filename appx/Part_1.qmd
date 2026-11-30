@@ -1,0 +1,97 @@
+---
+title: "Initial Data Upload"
+author: "Jack Brewer"
+---
+
+## Full Dataset Upload
+
+```{r}
+#Load
+library(tidyverse)
+
+#Data Upload
+
+baseball_full <- read.csv("2023-mlb-statcast-pitchers.csv")
+view(baseball_full)
+
+#Important Variables
+
+#in_zone_percent
+#edge_percent
+#meatball_percent
+#woba
+
+#p_era
+
+#on_base_plus_slugging
+#bb_percent
+#k_percent
+
+#last_name..first_name
+#year
+#player_age
+
+#whiff_percent
+#pitch_hand
+#fastball_avg_speed
+#fastball_avg_spin
+#breaking_avg_speed
+#breaking_avg_spin
+#breaking_avg_break_x
+#breaking_avg_break_y
+#offspeed_avg_speed
+#offspeed_avg_spin
+#offspeed_avg_break_x
+#offspeed_avg_break_y
+
+```
+
+## Working Dataset
+
+```{r}
+baseball <- baseball_full %>%
+  select( last_name..first_name, year, player_age, pitch_hand, in_zone_percent, edge_percent, meatball_percent, woba, p_era, on_base_plus_slg, bb_percent, k_percent, whiff_percent, fastball_avg_speed, fastball_avg_spin, fastball_avg_break_x, fastball_avg_break_z, breaking_avg_speed, breaking_avg_spin, breaking_avg_break_x, breaking_avg_break_z, offspeed_avg_speed, offspeed_avg_spin, offspeed_avg_break_x, offspeed_avg_break_z)
+
+head(baseball)
+```
+
+## Exploratory Data Analysis
+
+```{r}
+nrow(baseball)
+ncol(baseball)
+summary(baseball)
+```
+
+```{r}
+
+#Velocity
+baseball %>%
+  ggplot(aes(x = fastball_avg_speed, y = p_era)) +
+  geom_point() +
+  geom_smooth(method="lm", se=F)
+
+baseball %>%
+  ggplot(aes(x = fastball_avg_speed, y = p_era)) +
+  geom_point() +
+  geom_smooth(method="lm", se=F) +
+  facet_wrap(~pitch_hand)
+
+#Spin
+baseball %>%
+  ggplot(aes(x = fastball_avg_spin, y = p_era)) +
+  geom_point() +
+  geom_smooth(method="lm", se=F)
+
+
+#Location
+baseball %>%
+  ggplot(aes(x = in_zone_percent, y = p_era)) +
+  geom_point() +
+  geom_smooth(method="lm", se=F)
+
+baseball %>%
+  ggplot(aes(x = edge_percent, y = p_era)) +
+  geom_point() +
+  geom_smooth(method="lm", se=F)
+```

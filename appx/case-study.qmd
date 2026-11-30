@@ -1,5 +1,5 @@
 ---
-title: "Case Study"
+title: "Case Study- PM3"
 subtitle: "STAT 112 Project- Group 2"
 author: "Jack Brewer, Ben Beauvais"
 ---
