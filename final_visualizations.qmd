@@ -1,0 +1,99 @@
+---
+title: "Project Final Visualizations"
+subtitle: "STAT 112, Group 2"
+---
+
+```{r}
+library(tidyverse)
+
+pitchers <- read_csv("~/Documents/GitHub/ds112-project-group-2/data/processed/pitchers_2016_2023.csv")
+```
+
+## Visualization 1- ERA Distribution
+
+```{r}
+ggplot(pitchers, aes(x = p_era)) +
+  geom_histogram(binwidth = 0.25, color = "white") +
+  labs(x = "ERA", y = "# of pitcher-seasons", title= "Season ERA Distribution from 2016-2023", subtitle = "ERA ranges from 1.63 to 7.02, with a mean value of 4.07", caption= "Author: J.Brewer and B.Beauvais Date: 12/8/2026") +
+  theme_classic()
+
+mean(pitchers$p_era, na.rm=F)
+min(pitchers$p_era, na.rm=F)
+max(pitchers$p_era, na.rm=F)
+```
+
+## Visualization 2- Fastball Velocity Distribution
+
+```{r}
+ggplot(pitchers, aes(x = fastball_avg_speed)) +
+  geom_histogram(binwidth = 0.5, color = "white") +
+  labs(x = "Average fastball velocity (mph)", y = "# of pitcher-seasons", title= "Season Fastball Velocity Distribution from 2016-2023", subtitle = "Fastball velocity ranges from 82.9 to 98.9, with a mean value of 92.3", caption= "Author: J.Brewer and B.Beauvais Date: 12/8/2026") +
+  theme_classic()
+
+mean(pitchers$fastball_avg_speed, na.rm=F)
+min(pitchers$fastball_avg_speed, na.rm=F)
+max(pitchers$fastball_avg_speed, na.rm=F)
+```
+
+## Visualization 3- Relationship between Velocity and ERA
+
+```{r}
+ggplot(pitchers, aes(x = fastball_avg_speed, y = p_era)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(x = "Average fastball velocity (mph)", y = "ERA", title= "Fastball Velocity vs. ERA (2016-2023)", subtitle = "r= -0.22, r^2= 0.05", caption = "Author: J.Brewer and B.Beauvais Date: 12/8/2026") +
+  theme_classic()
+
+velo_era_model <- lm( p_era ~ fastball_avg_speed, data = pitchers)
+summary(velo_era_model)
+
+
+```
+
+## Visualization 4- Correlations with ERA
+
+```{r}
+predictors <- c("fastball_avg_speed", "fastball_avg_spin", "whiff_percent",
+                "k_percent", "bb_percent", "hard_hit_percent",
+                "barrel_batted_rate", "exit_velocity_avg", "f_strike_percent",
+                "groundballs_percent", "meatball_percent", "edge_percent")
+
+cors <- map_dfr(predictors, \(p) {
+  tibble(metric = p,
+         r = cor(pitchers[[p]], pitchers$p_era, use = "complete.obs"))
+}) |>
+  mutate(r_squared = r^2) |>
+  arrange(desc(r_squared))
+```
+
+```{r}
+ggplot(cors, aes(x = r, y = fct_reorder(metric, r))) +
+  geom_col() +
+  labs(x = "Correlation with ERA", y = NULL, title = "Different Metric Correlation with ERA", subtitle = "Largest negative correlations are strikeout % and whiff %. Largest positive correlations are barrel rate, exit velocity and hard-hit %", caption = "Author: J.Brewer and B.Beauvais Date: 12/8/2026" ) +
+  theme_classic()
+```
+
+## Visualization 5- K % vs. ERA
+
+```{r}
+ggplot(pitchers, aes(x = k_percent, y = p_era)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(x = "Strikeout %", y = "ERA", title= "Strikeout % vs. ERA (2016-2023)", subtitle = "r= -0.54, r^2= 0.29", caption = "Author: J.Brewer and B.Beauvais Date: 12/8/2026") +
+  theme_classic()
+
+kpercent_era_model <- lm( p_era ~ k_percent, data = pitchers)
+summary(kpercent_era_model)
+
+```
+
+## Visualization 6- Expected ERA vs. Observed ERA
+
+```{r}
+ggplot(pitchers, aes(x = xera, y = p_era)) +
+  geom_point(alpha = 0.16) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed", col = "red") +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(x = "Expected ERA (xERA)", y = "Observed ERA", title= "Expected ERA vs. Observed ERA", subtitle= "Observed tracks expected pretty well. Expected overpredicts as runs increase.", caption = "Author: J.Brewer and B.Beauvais Date: 12/8/2026") +
+  theme_classic()
+```
