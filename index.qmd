@@ -1,10 +1,236 @@
 ---
-title: "Report"
+title: "What Drives a Pitcher's ERA?"
+execute:
+  echo: false
+  warning: false
+  message: false
+format:
+  html:
+    code-tools: false
 ---
 
-Your report goes here.
-
 ```{r}
-# a test code chunk
+#| label: setup
+#| include: false
+library(tidyverse)
+library(gt)
+
+pitchers <- read_csv("data/processed/pitchers_2016_2023.csv")
+
+# glimpse(pitchers)  # run in the Console to check column names
 ```
 
+## Introduction
+
+Earned run average (ERA) is the number of earned runs a pitcher allows per nine innings.
+It is the most common single number used to judge a pitcher: a lower ERA means fewer runs allowed, and fewer runs allowed means more wins.
+Teams spend millions of dollars on pitchers partly based on ERA, so knowing what drives it matters.
+
+The hard part is that ERA mixes together many things.
+Some are under the pitcher's control, such as how hard he throws, how often he strikes batters out, and how often he walks them.
+Others are not, such as the defense behind him and plain luck on balls in play.
+Modern pitch-tracking data lets us measure the pitcher's own skills directly and see which of them line up with ERA.
+
+This report is for anyone curious about what makes a pitcher successful, including readers who do not follow baseball closely.
+Baseball terms are explained the first time they appear.
+
+## Research questions
+
+1. **Velocity and ERA:** Do pitchers who throw harder fastballs have lower ERAs?
+2. **Best predictor:** Which pitching metric is most closely related to ERA?
+3. **ERA vs. expected ERA:** How closely does a pitcher's actual ERA match his expected ERA (xERA), and what does a gap between the two tell us?
+
+## The data
+
+The data comes from MLB's Statcast pitch-tracking system, downloaded from the Baseball Savant website.
+It covers the 2016 to 2023 seasons.
+Each row is one pitcher in one season (a "pitcher-season"), for a total of 878 pitcher-seasons from 327 different pitchers.
+Many pitchers appear in more than one season.
+
+Each season includes only the top 100 to 125 pitchers by innings pitched, so almost all of them (865 of 878 rows) are starting pitchers, not relievers.
+Expected ERA (xERA) comes from Baseball Savant's expected-statistics leaderboard and was joined onto the pitcher data by player and year.
+
+The variables used most in this report are:
+
+- **ERA**: earned runs allowed per nine innings (lower is better).
+- **Fastball velocity**: the average speed of the pitcher's fastballs, in miles per hour.
+- **Strikeout rate**: the percentage of batters faced who strike out.
+- **Whiff rate**: the percentage of swings that miss the ball completely.
+- **xERA**: the ERA a pitcher "should" have based on the quality of contact he allowed, his strikeouts and his walks, removing the effects of defense and luck.
+
+```{r}
+#| label: tbl-seasons
+#| tbl-cap: "Number of pitcher-seasons, average ERA and average fastball velocity in each season."
+pitchers |>
+  group_by(year) |>
+  summarize(
+    n = n(),
+    mean_era = mean(p_era),
+    mean_velo = mean(fastball_avg_speed)
+  ) |>
+  gt() |>
+  cols_label(
+    year = "Season",
+    n = "Pitcher-seasons",
+    mean_era = "Average ERA",
+    mean_velo = "Average fastball velocity (mph)"
+  ) |>
+  fmt_number(columns = c(mean_era, mean_velo), decimals = 2) |>
+  tab_source_note("2020 was a shortened 60-game season, so pitchers threw fewer innings.")
+```
+
+## Finding 1: velocity and ERA
+
+```{r}
+#| label: fig-velo
+#| fig-cap: "Fastball velocity vs. ERA, 2016-2023. Each point is one pitcher-season; the line is a linear trend."
+#| fig-alt: "Scatterplot of ERA against average fastball velocity for 878 pitcher-seasons, with a downward-sloping trend line from about 4.9 ERA at 83 mph to about 3.6 ERA at 98 mph. The points are widely spread around the line."
+ggplot(pitchers, aes(x = fastball_avg_speed, y = p_era)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Harder throwers allow slightly fewer runs",
+    subtitle = "Correlation = -0.22; velocity explains about 5% of the variation in ERA",
+    x = "Average fastball velocity (mph)",
+    y = "ERA"
+  ) +
+  theme_minimal()
+```
+
+Pitchers who throw harder do have somewhat lower ERAs.
+The trend line falls from an ERA of about 4.9 at 83 mph to about 3.6 at 98 mph, or roughly 0.09 runs per mph.
+
+The relationship is weak, though.
+The correlation is only -0.22, and pitchers who throw the same speed can have ERAs that differ by 3 runs or more.
+For example, pitchers averaging about 92 mph have ERAs anywhere from about 2.2 to 7.0.
+Very few pitchers in the data throw slowly: only 22 of 878 pitcher-seasons average under 87 mph, so the left end of the trend line rests on little data.
+
+Velocity also rose league-wide, from an average of about 92.0 mph in 2016 to 92.9 mph in 2023 (@tbl-seasons), while average ERA showed no clear trend.
+Throwing hard helps, but it is far from the whole story.
+
+## Finding 2: which metric predicts ERA best
+
+```{r}
+#| label: fig-cors
+#| fig-cap: "Correlation of each pitching metric with ERA, 2016-2023. Negative bars go with lower (better) ERA; positive bars go with higher (worse) ERA."
+#| fig-alt: "Horizontal bar chart of the correlation of twelve pitching metrics with ERA. Strikeout rate (about -0.54) and whiff rate (about -0.44) are the most negative. Barrel rate (about 0.37), exit velocity (about 0.34) and hard-hit rate (about 0.34) are the most positive. Fastball velocity and spin are both about -0.22."
+metric_labels <- c(
+  fastball_avg_speed  = "Fastball velocity",
+  fastball_avg_spin   = "Fastball spin rate",
+  whiff_percent       = "Whiff rate",
+  k_percent           = "Strikeout rate",
+  bb_percent          = "Walk rate",
+  hard_hit_percent    = "Hard-hit rate",
+  barrel_batted_rate  = "Barrel rate",
+  exit_velocity_avg   = "Average exit velocity",
+  f_strike_percent    = "First-pitch strike rate",
+  groundballs_percent = "Ground-ball rate",
+  meatball_percent    = "Meatball rate",
+  edge_percent        = "Edge rate"
+)
+
+cors <- map_dfr(names(metric_labels), \(p) {
+  tibble(
+    metric = metric_labels[[p]],
+    r = cor(pitchers[[p]], pitchers$p_era, use = "complete.obs")
+  )
+}) |>
+  mutate(direction = if_else(r < 0, "Lower ERA", "Higher ERA"))
+
+ggplot(cors, aes(x = r, y = fct_reorder(metric, r), fill = direction)) +
+  geom_col() +
+  geom_vline(xintercept = 0) +
+  scale_fill_manual(values = c("Lower ERA" = "#1b7837", "Higher ERA" = "#b2182b")) +
+  labs(
+    title = "Strikeouts and missed swings matter most",
+    subtitle = "Correlation of each metric with ERA",
+    x = "Correlation with ERA",
+    y = NULL,
+    fill = "Goes with"
+  ) +
+  theme_minimal()
+```
+
+Strikeout rate is the strongest single predictor of ERA (correlation about -0.54), followed by whiff rate (about -0.44).
+Pitchers who make batters miss give up fewer runs.
+
+The next strongest metrics describe how hard the ball is hit when batters do make contact.
+Barrel rate (about +0.37), average exit velocity (about +0.34) and hard-hit rate (about +0.34) all go with a *higher* ERA.
+A "barrel" is a ball hit at the speed and angle most likely to become an extra-base hit.
+Walk rate is also positive (about +0.28).
+
+The "raw stuff" metrics matter much less: fastball velocity (-0.22) and fastball spin (-0.23) each explain only about 5% of the variation in ERA.
+Missing bats and avoiding hard contact are more closely tied to ERA than how hard or how much a pitcher spins the ball.
+
+## Finding 3: ERA vs. expected ERA
+
+```{r}
+#| label: fig-xera
+#| fig-cap: "Observed ERA vs. expected ERA (xERA), 2016-2023. Points on the dashed line have ERA exactly equal to xERA; the solid line is the fitted trend."
+#| fig-alt: "Scatterplot of observed ERA against expected ERA for 878 pitcher-seasons. The points follow a dashed diagonal line where ERA equals xERA, but are spread out around it. The solid fitted line is slightly flatter than the diagonal, falling below it at higher xERA values."
+ggplot(pitchers, aes(x = xera, y = p_era)) +
+  geom_point(alpha = 0.2) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "red") +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Actual ERA follows expected ERA, but not exactly",
+    subtitle = "Dashed red line: ERA = xERA. Correlation = 0.77",
+    x = "Expected ERA (xERA)",
+    y = "Observed ERA"
+  ) +
+  theme_minimal()
+```
+
+xERA tracks actual ERA closely (correlation about 0.77), so it is a good guide to how well a pitcher really pitched.
+But the two are not the same.
+The typical gap between a pitcher's ERA and his xERA is about 0.65 runs, and in 100 of the 878 pitcher-seasons the gap is a full run or more.
+
+Pitchers in this data usually beat their xERA: the average ERA is 4.07 while the average xERA is 4.27, and 550 of 878 pitcher-seasons (63%) have an ERA below their xERA.
+This is strongest for pitchers with a high xERA.
+Among pitcher-seasons with an xERA of 5.5 or more, the actual ERA came in about 0.44 runs lower on average.
+One possible reason is that a pitcher who is pitching badly *and* getting bad results tends to lose his rotation spot, so he falls below the innings cutoff and never makes it into this data.
+
+A big gap between ERA and xERA suggests luck, good or bad, rather than a real change in skill.
+
+## A pitcher's story: Lucas Giolito
+
+```{r}
+#| label: tbl-giolito
+#| tbl-cap: "Lucas Giolito's 2018 and 2019 seasons."
+pitchers |>
+  filter(player_name == "Giolito, Lucas", year %in% c(2018, 2019)) |>
+  select(year, p_era, xera, k_percent, whiff_percent, fastball_avg_speed) |>
+  gt() |>
+  cols_label(
+    year = "Season",
+    p_era = "ERA",
+    xera = "xERA",
+    k_percent = "Strikeout rate (%)",
+    whiff_percent = "Whiff rate (%)",
+    fastball_avg_speed = "Fastball velocity (mph)"
+  ) |>
+  fmt_number(columns = c(p_era, xera), decimals = 2) |>
+  fmt_number(columns = c(k_percent, whiff_percent, fastball_avg_speed), decimals = 1)
+```
+
+Lucas Giolito of the Chicago White Sox shows all three findings in one pitcher.
+In 2018 he had an ERA of 6.13, the worst of the 121 pitchers in the 2018 data, with an xERA of 5.26 and a strikeout rate of only 16.1%.
+In 2019 his ERA fell to 3.41.
+
+His fastball got faster, from 92.4 to 94.2 mph, but that 1.8 mph gain alone would only predict an ERA drop of about 0.15 runs based on Finding 1.
+The bigger change was in missed bats: his strikeout rate doubled from 16.1% to 32.3%, and his whiff rate rose from 21.4% to 32.4%.
+His xERA (3.48) also fell along with his ERA, which means the improvement was real, not luck.
+That matches Finding 3: in 2019 his ERA and xERA were almost the same.
+
+## Limitations
+
+- **Mostly starters.** The data only includes the top 100 to 125 pitchers by innings each season, so the results may not apply to relievers or to pitchers who did not pitch enough to qualify.
+- **Correlation is not causation.** The metrics overlap (velocity helps create whiffs, and whiffs create strikeouts), and each comparison looks at one metric at a time. We cannot say which metric *causes* a lower ERA.
+- **Repeated pitchers.** Many pitchers appear in several seasons, so the 878 rows are not independent observations.
+- **One example is not proof.** Giolito's story fits the findings, but a single pitcher cannot show that the same pattern holds for everyone.
+
+## Conclusion
+
+1. **Velocity and ERA:** Harder throwers have slightly lower ERAs, but the link is weak; velocity explains only about 5% of the variation in ERA.
+2. **Best predictor:** Strikeout rate is the strongest single predictor of ERA, followed by whiff rate, then the hard-contact metrics. Missing bats matters more than raw velocity or spin.
+3. **ERA vs. xERA:** Actual ERA follows xERA closely, but individual pitchers can differ by a run or more, and that gap is mostly luck. Pitchers in this data tend to beat their xERA, especially those with a high xERA.

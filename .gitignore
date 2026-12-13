@@ -45,7 +45,6 @@ vignettes/*.pdf
 .Renviron
 
 # pkgdown
-docs/
 
 # translation temp files
 po/*~
@@ -59,13 +58,13 @@ rsconnect/
 # quarto site
 /.quarto/
 **/*.quarto_ipynb
-/docs
 /_site
 _freeze/
 *_files/
 /*/*_files/
+# keep rendered figures for the report in docs/
+!/docs/**/*_files/
 /site_libs
-*.html
 *.tex
 *.log
 *.aux
