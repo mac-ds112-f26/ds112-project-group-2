@@ -1,5 +1,5 @@
 ---
-title: "What Drives a Pitcher's ERA?"
+title: "What Drives a Pitcher's ERA? THE FINAL REPORT"
 execute:
   echo: false
   warning: false
