@@ -47,7 +47,7 @@ book:
   sidebar:
     title: "Group 2"
     logo: assets/sidebar-logo.png
-    logo-alt: "Random negative space illustration"
+    logo-alt: "Baseball"
     collapse-level: 2
     style: "docked"
     pinned: true
@@ -76,7 +76,6 @@ format:
   html:
     theme: # bootswatch themes--other options https://bootswatch.com/
       light: flatly
-      dark: darkly
     search: true
     toc: true
     toc-depth: 3
