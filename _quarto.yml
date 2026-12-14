@@ -57,6 +57,7 @@ book:
     #     href: "https://link-to-tool"
 
   chapters:
+    - README.md
     - index.qmd
 
     - part: "EDA"
@@ -67,8 +68,6 @@ book:
   appendices:
   - appx/proposal.qmd
   - appx/case-study.qmd
-  - wa/wa-member1.qmd
-  - wa/wa-member2.qmd
 
 
 
