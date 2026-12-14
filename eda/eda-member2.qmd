@@ -1,5 +1,5 @@
 ---
-title: "Ben B"
+title: "Ben Beauvais"
 ---
 
 This EDA uses the cleaned Statcast pitcher data (`data/processed/pitchers_2016_2023.csv`, made by `data/clean-data.qmd`).
