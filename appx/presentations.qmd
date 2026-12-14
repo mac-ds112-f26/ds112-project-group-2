@@ -1,0 +1,11 @@
+---
+title: "Slideshow"
+subtitle: "STAT 112- Group 2"
+author: "Jack Brewer, Ben Beauvais"
+---
+
+## PM6 Presentation
+
+[Download the PM6 slides (PDF)](PM6_Presentation.pdf){target="_blank"}
+
+<iframe src="PM6_Presentation.pdf" width="100%" height="700" style="border: 1px solid #ccc;" title="PM6 presentation slides"></iframe>

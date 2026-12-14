@@ -10,7 +10,8 @@
 project:
   type: book
   output-dir: docs
-  # resources:  # in case something was not included in rendered site automatically
+  resources:  # in case something was not included in rendered site automatically
+    - appx/PM6_Presentation.pdf
   #   - "data/*"
   #   - "images/*"
 
@@ -68,6 +69,7 @@ book:
   appendices:
   - appx/proposal.qmd
   - appx/case-study.qmd
+  - appx/presentations.qmd
 
 
 
