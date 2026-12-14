@@ -48,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7553b32665fa3647a2060d711caf3d1c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-0cf38974087e09530484930de7910e24.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-7553b32665fa3647a2060d711caf3d1c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-aa768d0510026dbab67ce2f8e698749f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ce494e159dae1eb1aeb2beb157b73888.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-aa768d0510026dbab67ce2f8e698749f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -383,7 +383,7 @@ cookieconsent.run({
   <li><a href="#finding-1-velocity-and-era" id="toc-finding-1-velocity-and-era" class="nav-link" data-scroll-target="#finding-1-velocity-and-era">Finding 1: velocity and ERA</a></li>
   <li><a href="#finding-2-which-metric-predicts-era-best" id="toc-finding-2-which-metric-predicts-era-best" class="nav-link" data-scroll-target="#finding-2-which-metric-predicts-era-best">Finding 2: which metric predicts ERA best</a></li>
   <li><a href="#finding-3-era-vs.-expected-era" id="toc-finding-3-era-vs.-expected-era" class="nav-link" data-scroll-target="#finding-3-era-vs.-expected-era">Finding 3: ERA vs.&nbsp;expected ERA</a></li>
-  <li><a href="#a-pitchers-story-lucas-giolito" id="toc-a-pitchers-story-lucas-giolito" class="nav-link" data-scroll-target="#a-pitchers-story-lucas-giolito">A pitcher’s story: Lucas Giolito</a></li>
+  <li><a href="#a-pitchers-story-lucas-giolito" id="toc-a-pitchers-story-lucas-giolito" class="nav-link" data-scroll-target="#a-pitchers-story-lucas-giolito">A Pitcher’s Story: Lucas Giolito</a></li>
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   </ul>
@@ -413,7 +413,7 @@ cookieconsent.run({
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Sunday, December 13, 2026</p>
+      <p class="date">Monday, December 14, 2026</p>
     </div>
   </div>
   
@@ -427,8 +427,8 @@ cookieconsent.run({
 
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Earned run average (ERA) is the number of earned runs a pitcher allows per nine innings. It is the most common single number used to judge a pitcher: a lower ERA means fewer runs allowed, and fewer runs allowed means more wins. Teams spend millions of dollars on pitchers partly based on ERA, so knowing what drives it matters.</p>
-<p>The hard part is that ERA mixes together many things. Some are under the pitcher’s control, such as how hard he throws, how often he strikes batters out, and how often he walks them. Others are not, such as the defense behind him and plain luck on balls in play. Modern pitch-tracking data lets us measure the pitcher’s own skills directly and see which of them line up with ERA.</p>
+<p>ERA is the number of earned runs a pitcher allow per 9 innings: so if a pitcher gives up a run over nine innings then his ERA is 1 and if a pitcher gives up 1 run in 1 inning then his ERA is 9. It is all normalized so pitchers who pitch more don’t have an advantage. It’s the most common used metric in Evaluating a pitcher, because a pitchers sole job is to prevent that becuase less runs means more wins for a ballclub. Teams will spend bucketloads of cash for pitchers with low ERA’s but its important to understand what makes a pitcher’s ERA low, not just that its low.</p>
+<p>The hard part is that ERA mixes together many things. Some are under the pitcher’s control, such as how hard he throws, how often he strikes batters out, and how often he walks them. Others are not, such as the defense behind him and plain luck on balls in play. Modern pitch-tracking data lets us measure the pitcher’s own skills directly and see which of them line up with ERA. This is especially effective because a pitcher who pitches in Colorado where the alltitude is higher which makes balls hit father and break less effective, so its important to normalize those stats across fields because certain fields have certain advantages.</p>
 <p>This report is for anyone curious about what makes a pitcher successful, including readers who do not follow baseball closely. Baseball terms are explained the first time they appear.</p>
 </section>
 <section id="research-questions" class="level2">
@@ -442,14 +442,14 @@ cookieconsent.run({
 <section id="the-data" class="level2">
 <h2 class="anchored" data-anchor-id="the-data">The data</h2>
 <p>The data comes from MLB’s Statcast pitch-tracking system, downloaded from the Baseball Savant website. It covers the 2016 to 2023 seasons. Each row is one pitcher in one season (a “pitcher-season”), for a total of 878 pitcher-seasons from 327 different pitchers. Many pitchers appear in more than one season.</p>
-<p>Each season includes only the top 100 to 125 pitchers by innings pitched, so almost all of them (865 of 878 rows) are starting pitchers, not relievers. Expected ERA (xERA) comes from Baseball Savant’s expected-statistics leaderboard and was joined onto the pitcher data by player and year.</p>
+<p>Each season includes only the top 100 to 125 pitchers by innings pitched, so almost all of them (865 of 878 rows) are starting pitchers, not relievers, which s important because what makes a reliver good is entirely different then a starter. A reliver has to come in and pitch 1 maybe 2 innings so they can empty the tank, while a starter is expected to go 6+ innings and last over a longer period of time. Expected ERA (xERA) comes from Baseball Savant’s expected-statistics leaderboard and was joined onto the pitcher data by player and year, basically normalizes stats.</p>
 <p>The variables used most in this report are:</p>
 <ul>
-<li><strong>ERA</strong>: earned runs allowed per nine innings (lower is better).</li>
-<li><strong>Fastball velocity</strong>: the average speed of the pitcher’s fastballs, in miles per hour.</li>
+<li><strong>ERA</strong>: earned runs allowed per nine innings (lower is better),a pitcher with a 2 era gives up 2 runs per 9 innings while a pitcher with a 5 gives up 5 per nine innings.</li>
+<li><strong>Fastball velocity</strong>: the average speed of the pitcher’s fastballs, in miles per hour, unlike golf the faster is better its just shortens the batters time to react to each pitch.</li>
 <li><strong>Strikeout rate</strong>: the percentage of batters faced who strike out.</li>
 <li><strong>Whiff rate</strong>: the percentage of swings that miss the ball completely.</li>
-<li><strong>xERA</strong>: the ERA a pitcher “should” have based on the quality of contact he allowed, his strikeouts and his walks, removing the effects of defense and luck.</li>
+<li><strong>xERA</strong>: the ERA a pitcher “should” have based on the quality of contact he allowed, his strikeouts and his walks, removing the effects of defense and luck, very good for normalization.</li>
 </ul>
 <div class="cell">
 <div id="tbl-seasons" class="cell quarto-float quarto-figure quarto-figure-center anchored">
@@ -459,23 +459,23 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
 </figcaption>
 <div aria-describedby="tbl-seasons-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="aoajnokscd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#aoajnokscd table {
+<div id="mdavbnaiuy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#mdavbnaiuy table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#aoajnokscd thead, #aoajnokscd tbody, #aoajnokscd tfoot, #aoajnokscd tr, #aoajnokscd td, #aoajnokscd th {
+#mdavbnaiuy thead, #mdavbnaiuy tbody, #mdavbnaiuy tfoot, #mdavbnaiuy tr, #mdavbnaiuy td, #mdavbnaiuy th {
   border-style: none;
 }
 
-#aoajnokscd p {
+#mdavbnaiuy p {
   margin: 0;
   padding: 0;
 }
 
-#aoajnokscd .gt_table {
+#mdavbnaiuy .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -501,12 +501,12 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-left-color: #D3D3D3;
 }
 
-#aoajnokscd .gt_caption {
+#mdavbnaiuy .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#aoajnokscd .gt_title {
+#mdavbnaiuy .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -518,7 +518,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-bottom-width: 0;
 }
 
-#aoajnokscd .gt_subtitle {
+#mdavbnaiuy .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -530,7 +530,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-top-width: 0;
 }
 
-#aoajnokscd .gt_heading {
+#mdavbnaiuy .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -542,13 +542,13 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-right-color: #D3D3D3;
 }
 
-#aoajnokscd .gt_bottom_border {
+#mdavbnaiuy .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#aoajnokscd .gt_col_headings {
+#mdavbnaiuy .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -563,7 +563,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-right-color: #D3D3D3;
 }
 
-#aoajnokscd .gt_col_heading {
+#mdavbnaiuy .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -583,7 +583,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   overflow-x: hidden;
 }
 
-#aoajnokscd .gt_column_spanner_outer {
+#mdavbnaiuy .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -595,15 +595,15 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   padding-right: 4px;
 }
 
-#aoajnokscd .gt_column_spanner_outer:first-child {
+#mdavbnaiuy .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#aoajnokscd .gt_column_spanner_outer:last-child {
+#mdavbnaiuy .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#aoajnokscd .gt_column_spanner {
+#mdavbnaiuy .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -615,11 +615,11 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   width: 100%;
 }
 
-#aoajnokscd .gt_spanner_row {
+#mdavbnaiuy .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#aoajnokscd .gt_group_heading {
+#mdavbnaiuy .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -645,7 +645,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   text-align: left;
 }
 
-#aoajnokscd .gt_empty_group_heading {
+#mdavbnaiuy .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -660,15 +660,15 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   vertical-align: middle;
 }
 
-#aoajnokscd .gt_from_md > :first-child {
+#mdavbnaiuy .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#aoajnokscd .gt_from_md > :last-child {
+#mdavbnaiuy .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#aoajnokscd .gt_row {
+#mdavbnaiuy .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -687,7 +687,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   overflow-x: hidden;
 }
 
-#aoajnokscd .gt_stub {
+#mdavbnaiuy .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -700,7 +700,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   padding-right: 5px;
 }
 
-#aoajnokscd .gt_stub_row_group {
+#mdavbnaiuy .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -714,15 +714,15 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   vertical-align: top;
 }
 
-#aoajnokscd .gt_row_group_first td {
+#mdavbnaiuy .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#aoajnokscd .gt_row_group_first th {
+#mdavbnaiuy .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#aoajnokscd .gt_summary_row {
+#mdavbnaiuy .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -732,16 +732,16 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   padding-right: 5px;
 }
 
-#aoajnokscd .gt_first_summary_row {
+#mdavbnaiuy .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#aoajnokscd .gt_first_summary_row.thick {
+#mdavbnaiuy .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#aoajnokscd .gt_last_summary_row {
+#mdavbnaiuy .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -751,7 +751,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-bottom-color: #D3D3D3;
 }
 
-#aoajnokscd .gt_grand_summary_row {
+#mdavbnaiuy .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -761,7 +761,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   padding-right: 5px;
 }
 
-#aoajnokscd .gt_first_grand_summary_row {
+#mdavbnaiuy .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -771,7 +771,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-top-color: #D3D3D3;
 }
 
-#aoajnokscd .gt_last_grand_summary_row_top {
+#mdavbnaiuy .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -781,11 +781,11 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-bottom-color: #D3D3D3;
 }
 
-#aoajnokscd .gt_striped {
+#mdavbnaiuy .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#aoajnokscd .gt_table_body {
+#mdavbnaiuy .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -794,7 +794,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-bottom-color: #D3D3D3;
 }
 
-#aoajnokscd .gt_footnotes {
+#mdavbnaiuy .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -808,7 +808,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-right-color: #D3D3D3;
 }
 
-#aoajnokscd .gt_footnote {
+#mdavbnaiuy .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -817,7 +817,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   padding-right: 5px;
 }
 
-#aoajnokscd .gt_sourcenotes {
+#mdavbnaiuy .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -831,7 +831,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-right-color: #D3D3D3;
 }
 
-#aoajnokscd .gt_sourcenote {
+#mdavbnaiuy .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -839,72 +839,72 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   padding-right: 5px;
 }
 
-#aoajnokscd .gt_left {
+#mdavbnaiuy .gt_left {
   text-align: left;
 }
 
-#aoajnokscd .gt_center {
+#mdavbnaiuy .gt_center {
   text-align: center;
 }
 
-#aoajnokscd .gt_right {
+#mdavbnaiuy .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#aoajnokscd .gt_font_normal {
+#mdavbnaiuy .gt_font_normal {
   font-weight: normal;
 }
 
-#aoajnokscd .gt_font_bold {
+#mdavbnaiuy .gt_font_bold {
   font-weight: bold;
 }
 
-#aoajnokscd .gt_font_italic {
+#mdavbnaiuy .gt_font_italic {
   font-style: italic;
 }
 
-#aoajnokscd .gt_super {
+#mdavbnaiuy .gt_super {
   font-size: 65%;
 }
 
-#aoajnokscd .gt_footnote_marks {
+#mdavbnaiuy .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#aoajnokscd .gt_asterisk {
+#mdavbnaiuy .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#aoajnokscd .gt_indent_1 {
+#mdavbnaiuy .gt_indent_1 {
   text-indent: 5px;
 }
 
-#aoajnokscd .gt_indent_2 {
+#mdavbnaiuy .gt_indent_2 {
   text-indent: 10px;
 }
 
-#aoajnokscd .gt_indent_3 {
+#mdavbnaiuy .gt_indent_3 {
   text-indent: 15px;
 }
 
-#aoajnokscd .gt_indent_4 {
+#mdavbnaiuy .gt_indent_4 {
   text-indent: 20px;
 }
 
-#aoajnokscd .gt_indent_5 {
+#mdavbnaiuy .gt_indent_5 {
   text-indent: 25px;
 }
 
-#aoajnokscd .katex-display {
+#mdavbnaiuy .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#aoajnokscd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#mdavbnaiuy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -998,8 +998,8 @@ Figure&nbsp;1: Fastball velocity vs.&nbsp;ERA, 2016-2023. Each point is one pitc
 </div>
 </div>
 </div>
-<p>Pitchers who throw harder do have somewhat lower ERAs. The trend line falls from an ERA of about 4.9 at 83 mph to about 3.6 at 98 mph, or roughly 0.09 runs per mph.</p>
-<p>The relationship is weak, though. The correlation is only -0.22, and pitchers who throw the same speed can have ERAs that differ by 3 runs or more. For example, pitchers averaging about 92 mph have ERAs anywhere from about 2.2 to 7.0. Very few pitchers in the data throw slowly: only 22 of 878 pitcher-seasons average under 87 mph, so the left end of the trend line rests on little data.</p>
+<p>There is a downwards relationship between fastball velocity and ERA, as shown by the trend line. The line ranges from 83 mph to 98 mph, and ERA ranges from 4.90 to 3.60. Thus, a pitcher is expected to give up 0.09 less runs per 1 mph gained.</p>
+<p>This relationship is rather weak though. The r of -0.22 indicates a moderately weak negative relationship, and the r^2 value of 0.05 tells us that velocity only explains about 5% of the variation in ERA. Pitchers who throw the same speed can have ERAs that differ by 3 runs or more. For example, pitchers averaging about 92 mph have ERAs anywhere from about 2.2 to 7.0. Very few pitchers in the data throw slowly: only 22 of 878 pitcher-seasons average under 87 mph, so the left end of the trend line rests on little data.</p>
 <p>Velocity also rose league-wide, from an average of about 92.0 mph in 2016 to 92.9 mph in 2023 (<a href="#tbl-seasons" class="quarto-xref">Table&nbsp;<span>1</span></a>), while average ERA showed no clear trend. Throwing hard helps, but it is far from the whole story.</p>
 </section>
 <section id="finding-2-which-metric-predicts-era-best" class="level2">
@@ -1018,9 +1018,10 @@ Figure&nbsp;2: Correlation of each pitching metric with ERA, 2016-2023. Negative
 </div>
 </div>
 </div>
-<p>Strikeout rate is the strongest single predictor of ERA (correlation about -0.54), followed by whiff rate (about -0.44). Pitchers who make batters miss give up fewer runs.</p>
-<p>The next strongest metrics describe how hard the ball is hit when batters do make contact. Barrel rate (about +0.37), average exit velocity (about +0.34) and hard-hit rate (about +0.34) all go with a <em>higher</em> ERA. A “barrel” is a ball hit at the speed and angle most likely to become an extra-base hit. Walk rate is also positive (about +0.28).</p>
+<p>Strikeout rate is the strongest single predictor of ERA (correlation about -0.54), followed by whiff rate (about -0.44). Pitchers who make batters miss give up fewer runs. This is because a pitcher who doesn’t let the ball go in to play is less likely to get unlucky. Just striking batters out removes the human error on defence.</p>
+<p>The next strongest metrics describe how hard the ball is hit when batters do make contact. Barrel rate (about +0.37), average exit velocity (about +0.34) and hard-hit rate (about +0.34) all go with a <em>higher</em> ERA. A “barrel” is a ball hit at the speed and angle most likely to become an extra-base hit, and more likely to induce errors. Walk rate is also positive (about +0.28).</p>
 <p>The “raw stuff” metrics matter much less: fastball velocity (-0.22) and fastball spin (-0.23) each explain only about 5% of the variation in ERA. Missing bats and avoiding hard contact are more closely tied to ERA than how hard or how much a pitcher spins the ball.</p>
+<p>The raw ability off a pitcher like velo (-.22) and spin (-0.23) only explain about 5% of variaiton in ERA. Missing bats and avoiding hard contact is makes a pitcher better.</p>
 </section>
 <section id="finding-3-era-vs.-expected-era" class="level2">
 <h2 class="anchored" data-anchor-id="finding-3-era-vs.-expected-era">Finding 3: ERA vs.&nbsp;expected ERA</h2>
@@ -1038,12 +1039,12 @@ Figure&nbsp;3: Observed ERA vs.&nbsp;expected ERA (xERA), 2016-2023. Points on t
 </div>
 </div>
 </div>
-<p>xERA tracks actual ERA closely (correlation about 0.77), so it is a good guide to how well a pitcher really pitched. But the two are not the same. The typical gap between a pitcher’s ERA and his xERA is about 0.65 runs, and in 100 of the 878 pitcher-seasons the gap is a full run or more.</p>
-<p>Pitchers in this data usually beat their xERA: the average ERA is 4.07 while the average xERA is 4.27, and 550 of 878 pitcher-seasons (63%) have an ERA below their xERA. This is strongest for pitchers with a high xERA. Among pitcher-seasons with an xERA of 5.5 or more, the actual ERA came in about 0.44 runs lower on average. One possible reason is that a pitcher who is pitching badly <em>and</em> getting bad results tends to lose his rotation spot, so he falls below the innings cutoff and never makes it into this data.</p>
+<p>How well does Baseball Savant’s expected ERA model track observed ERA? As it turns out, xERA tracks actual ERA closely (correlation about 0.77), so it is a good guide to how well a pitcher really pitched. But the two are not the same. The typical gap between a pitcher’s ERA and his xERA is about 0.65 runs, and in 100 of the 878 pitcher-seasons the gap is a full run or more.</p>
+<p>Pitchers in this data usually beat their xERA: the average ERA is 4.07 while the average xERA is 4.27, and 550 of 878 pitcher-seasons (63%) have an ERA below their xERA. This is strongest for pitchers with a high xERA. Among pitcher-seasons with an xERA of 5.5 or more, the actual ERA came in about 0.44 runs lower on average. One possible reason is that a pitcher who is pitching badly, and getting bad results, tends to lose his rotation spot, so he falls below the innings cutoff and never makes it into this data. Additionally, there are other factors that could explain this gap, such as exceptional fielding from a defense.</p>
 <p>A big gap between ERA and xERA suggests luck, good or bad, rather than a real change in skill.</p>
 </section>
 <section id="a-pitchers-story-lucas-giolito" class="level2">
-<h2 class="anchored" data-anchor-id="a-pitchers-story-lucas-giolito">A pitcher’s story: Lucas Giolito</h2>
+<h2 class="anchored" data-anchor-id="a-pitchers-story-lucas-giolito">A Pitcher’s Story: Lucas Giolito</h2>
 <div class="cell">
 <div id="tbl-giolito" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -1052,23 +1053,23 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
 </figcaption>
 <div aria-describedby="tbl-giolito-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="lyjfimqxor" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#lyjfimqxor table {
+<div id="pwziqeqnic" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#pwziqeqnic table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#lyjfimqxor thead, #lyjfimqxor tbody, #lyjfimqxor tfoot, #lyjfimqxor tr, #lyjfimqxor td, #lyjfimqxor th {
+#pwziqeqnic thead, #pwziqeqnic tbody, #pwziqeqnic tfoot, #pwziqeqnic tr, #pwziqeqnic td, #pwziqeqnic th {
   border-style: none;
 }
 
-#lyjfimqxor p {
+#pwziqeqnic p {
   margin: 0;
   padding: 0;
 }
 
-#lyjfimqxor .gt_table {
+#pwziqeqnic .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1094,12 +1095,12 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-left-color: #D3D3D3;
 }
 
-#lyjfimqxor .gt_caption {
+#pwziqeqnic .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#lyjfimqxor .gt_title {
+#pwziqeqnic .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1111,7 +1112,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-bottom-width: 0;
 }
 
-#lyjfimqxor .gt_subtitle {
+#pwziqeqnic .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1123,7 +1124,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-top-width: 0;
 }
 
-#lyjfimqxor .gt_heading {
+#pwziqeqnic .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1135,13 +1136,13 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-right-color: #D3D3D3;
 }
 
-#lyjfimqxor .gt_bottom_border {
+#pwziqeqnic .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#lyjfimqxor .gt_col_headings {
+#pwziqeqnic .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1156,7 +1157,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-right-color: #D3D3D3;
 }
 
-#lyjfimqxor .gt_col_heading {
+#pwziqeqnic .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1176,7 +1177,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   overflow-x: hidden;
 }
 
-#lyjfimqxor .gt_column_spanner_outer {
+#pwziqeqnic .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1188,15 +1189,15 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   padding-right: 4px;
 }
 
-#lyjfimqxor .gt_column_spanner_outer:first-child {
+#pwziqeqnic .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#lyjfimqxor .gt_column_spanner_outer:last-child {
+#pwziqeqnic .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#lyjfimqxor .gt_column_spanner {
+#pwziqeqnic .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1208,11 +1209,11 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   width: 100%;
 }
 
-#lyjfimqxor .gt_spanner_row {
+#pwziqeqnic .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#lyjfimqxor .gt_group_heading {
+#pwziqeqnic .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1238,7 +1239,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   text-align: left;
 }
 
-#lyjfimqxor .gt_empty_group_heading {
+#pwziqeqnic .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1253,15 +1254,15 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   vertical-align: middle;
 }
 
-#lyjfimqxor .gt_from_md > :first-child {
+#pwziqeqnic .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#lyjfimqxor .gt_from_md > :last-child {
+#pwziqeqnic .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#lyjfimqxor .gt_row {
+#pwziqeqnic .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1280,7 +1281,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   overflow-x: hidden;
 }
 
-#lyjfimqxor .gt_stub {
+#pwziqeqnic .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1293,7 +1294,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   padding-right: 5px;
 }
 
-#lyjfimqxor .gt_stub_row_group {
+#pwziqeqnic .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1307,15 +1308,15 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   vertical-align: top;
 }
 
-#lyjfimqxor .gt_row_group_first td {
+#pwziqeqnic .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#lyjfimqxor .gt_row_group_first th {
+#pwziqeqnic .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#lyjfimqxor .gt_summary_row {
+#pwziqeqnic .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1325,16 +1326,16 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   padding-right: 5px;
 }
 
-#lyjfimqxor .gt_first_summary_row {
+#pwziqeqnic .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#lyjfimqxor .gt_first_summary_row.thick {
+#pwziqeqnic .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#lyjfimqxor .gt_last_summary_row {
+#pwziqeqnic .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1344,7 +1345,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-bottom-color: #D3D3D3;
 }
 
-#lyjfimqxor .gt_grand_summary_row {
+#pwziqeqnic .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1354,7 +1355,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   padding-right: 5px;
 }
 
-#lyjfimqxor .gt_first_grand_summary_row {
+#pwziqeqnic .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1364,7 +1365,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-top-color: #D3D3D3;
 }
 
-#lyjfimqxor .gt_last_grand_summary_row_top {
+#pwziqeqnic .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1374,11 +1375,11 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-bottom-color: #D3D3D3;
 }
 
-#lyjfimqxor .gt_striped {
+#pwziqeqnic .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#lyjfimqxor .gt_table_body {
+#pwziqeqnic .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1387,7 +1388,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-bottom-color: #D3D3D3;
 }
 
-#lyjfimqxor .gt_footnotes {
+#pwziqeqnic .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1401,7 +1402,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-right-color: #D3D3D3;
 }
 
-#lyjfimqxor .gt_footnote {
+#pwziqeqnic .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1410,7 +1411,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   padding-right: 5px;
 }
 
-#lyjfimqxor .gt_sourcenotes {
+#pwziqeqnic .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1424,7 +1425,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-right-color: #D3D3D3;
 }
 
-#lyjfimqxor .gt_sourcenote {
+#pwziqeqnic .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1432,72 +1433,72 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   padding-right: 5px;
 }
 
-#lyjfimqxor .gt_left {
+#pwziqeqnic .gt_left {
   text-align: left;
 }
 
-#lyjfimqxor .gt_center {
+#pwziqeqnic .gt_center {
   text-align: center;
 }
 
-#lyjfimqxor .gt_right {
+#pwziqeqnic .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#lyjfimqxor .gt_font_normal {
+#pwziqeqnic .gt_font_normal {
   font-weight: normal;
 }
 
-#lyjfimqxor .gt_font_bold {
+#pwziqeqnic .gt_font_bold {
   font-weight: bold;
 }
 
-#lyjfimqxor .gt_font_italic {
+#pwziqeqnic .gt_font_italic {
   font-style: italic;
 }
 
-#lyjfimqxor .gt_super {
+#pwziqeqnic .gt_super {
   font-size: 65%;
 }
 
-#lyjfimqxor .gt_footnote_marks {
+#pwziqeqnic .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#lyjfimqxor .gt_asterisk {
+#pwziqeqnic .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#lyjfimqxor .gt_indent_1 {
+#pwziqeqnic .gt_indent_1 {
   text-indent: 5px;
 }
 
-#lyjfimqxor .gt_indent_2 {
+#pwziqeqnic .gt_indent_2 {
   text-indent: 10px;
 }
 
-#lyjfimqxor .gt_indent_3 {
+#pwziqeqnic .gt_indent_3 {
   text-indent: 15px;
 }
 
-#lyjfimqxor .gt_indent_4 {
+#pwziqeqnic .gt_indent_4 {
   text-indent: 20px;
 }
 
-#lyjfimqxor .gt_indent_5 {
+#pwziqeqnic .gt_indent_5 {
   text-indent: 25px;
 }
 
-#lyjfimqxor .katex-display {
+#pwziqeqnic .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#lyjfimqxor div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#pwziqeqnic div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1539,16 +1540,16 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
 </figure>
 </div>
 </div>
-<p>Lucas Giolito of the Chicago White Sox shows all three findings in one pitcher. In 2018 he had an ERA of 6.13, the worst of the 121 pitchers in the 2018 data, with an xERA of 5.26 and a strikeout rate of only 16.1%. In 2019 his ERA fell to 3.41.</p>
-<p>His fastball got faster, from 92.4 to 94.2 mph, but that 1.8 mph gain alone would only predict an ERA drop of about 0.15 runs based on Finding 1. The bigger change was in missed bats: his strikeout rate doubled from 16.1% to 32.3%, and his whiff rate rose from 21.4% to 32.4%. His xERA (3.48) also fell along with his ERA, which means the improvement was real, not luck. That matches Finding 3: in 2019 his ERA and xERA were almost the same.</p>
+<p>Lucas Giolito pitched on the Chicago White Sox and shows all three findings which makes it a fund case study. In 2018 his ERA was horrendus at 6.13, the singular worst of the 121 pitchers in the data set in 2018, with a XERA of 5.26 which was massively over the mean aswell and a strikeout rate of only 16.1% which was the bottom 1/3 of all pitcher that year. In 2019 his ERA fell to 3.41 which is insaney good amount pitcher that year and its fun to look at why that massive improvement happened.</p>
+<p>His fastball got faster, from 92.4 to 94.2 mph, but that 1.8 mph gain alone would only predict an ERA drop of about 0.15 runs based on Finding 1, so it was more than just that. The bigger change was in missed bats: his strikeout rate doubled from 16.1% to 32.3%, and his whiff rate rose from 21.4% to 32.4%, which is what we think drive ERA which his huge. His xERA (3.48) also fell along with his ERA, which means the improvement was real, not luck. That matches Finding 3: in 2019 his ERA and xERA were almost the same.</p>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
 <ul>
-<li><strong>Mostly starters.</strong> The data only includes the top 100 to 125 pitchers by innings each season, so the results may not apply to relievers or to pitchers who did not pitch enough to qualify.</li>
+<li><strong>Mostly starters.</strong> The data only includes the top 100 to 125 pitchers by innings each season, so the results may not apply to relievers or to pitchers who did not pitch enough to qualify. Taking a look at relivers would open us up to entirely different questions because relievers are fundamentaly different than starters.</li>
 <li><strong>Correlation is not causation.</strong> The metrics overlap (velocity helps create whiffs, and whiffs create strikeouts), and each comparison looks at one metric at a time. We cannot say which metric <em>causes</em> a lower ERA.</li>
-<li><strong>Repeated pitchers.</strong> Many pitchers appear in several seasons, so the 878 rows are not independent observations.</li>
-<li><strong>One example is not proof.</strong> Giolito’s story fits the findings, but a single pitcher cannot show that the same pattern holds for everyone.</li>
+<li><strong>Repeated pitchers.</strong> Many pitchers appear in several seasons, so the 878 rows are not independent observations, like Lucas Giolito.</li>
+<li><strong>One example is not proof.</strong> Giolito’s story fits the findings, but a single pitcher cannot show that the same pattern holds for everyone, he is just looking at one individual we would have to run more cases to see if our findings hold.</li>
 </ul>
 </section>
 <section id="conclusion" class="level2">
@@ -1556,7 +1557,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
 <ol type="1">
 <li><strong>Velocity and ERA:</strong> Harder throwers have slightly lower ERAs, but the link is weak; velocity explains only about 5% of the variation in ERA.</li>
 <li><strong>Best predictor:</strong> Strikeout rate is the strongest single predictor of ERA, followed by whiff rate, then the hard-contact metrics. Missing bats matters more than raw velocity or spin.</li>
-<li><strong>ERA vs.&nbsp;xERA:</strong> Actual ERA follows xERA closely, but individual pitchers can differ by a run or more, and that gap is mostly luck. Pitchers in this data tend to beat their xERA, especially those with a high xERA.</li>
+<li><strong>ERA vs.&nbsp;xERA:</strong> Baseball Savant’s ERA model is solid. Actual ERA follows xERA closely, but individual pitchers can differ by a run or more, and that gap is mostly luck. Pitchers in this data tend to beat their xERA, especially those with a high xERA.</li>
 </ol>
 
 
