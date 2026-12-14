@@ -38,6 +38,3 @@ Finding 1: harder throwers have slightly lower ERAs, but the relationship is wea
 
 Finding 2: strikeout rate and whiff rate are the strongest predictors of ERA.
 
-## AI note
-
-We used Claude (Anthropic) to help draft the report text and this README; all numbers were checked against our data. “Build the final report in index.qmd from our EDA” prompt. *Claude*, Claude Opus 5.5 version, Anthropic, 13 Dec. 2026, claude.ai.
