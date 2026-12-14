@@ -1,4 +1,4 @@
-# The Art of Pitching: An Examination of Various Predictors' Effects on ERA Among MLB Pitchers
+# Intro
 
 ## What is this repo about?
 
