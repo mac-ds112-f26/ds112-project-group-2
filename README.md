@@ -3,9 +3,9 @@
 ## What is this repo about?
 
 This is the final project for DS 112 (Group 2) by Jack Brewer and Ben Beauvais.
-It asks what drives a Major League pitcher's earned run average (ERA): whether harder throwers have lower ERAs, which pitching metric is most closely related to ERA, and how closely actual ERA matches expected ERA (xERA).
+We are trying to figure out whether a MLB pitcher's ERA is most affected by: whether its throwing harder or if there is other metrics that better predict ERA
 
-The data is MLB Statcast data from Baseball Savant for 2016 to 2023: 878 pitcher-seasons from 327 pitchers (the top 100 to 125 pitchers by innings each season, so mostly starters).
+The data is MLB Statcast data from Baseball Savant for 2016 to 2023: 878 pitcher-seasons from 327 pitchers (the top 100 to 125 pitchers by innings each season, so entirely startes, no relievers pitched enough innings to qualify).
 
 Folder map: `index.qmd` is the final report, `data/` holds the raw and cleaned data (`data/clean-data.qmd` builds `data/processed/pitchers_2016_2023.csv`), `eda/` has each member's exploratory analysis, `appx/` and `wa/` hold the proposal, case study and written assignments, `figures/` has the screenshots below, and `docs/` is the rendered website.
 
@@ -24,23 +24,23 @@ Folder map: `index.qmd` is the final report, `data/` holds the raw and cleaned d
 4. Open `index.qmd` and click **Render**.
 5. The rendered report is saved to `docs/index.html`. Open it in a web browser.
 
-## Expected output
+## Expected output (thoughts before our investigation)
 
 ![Top of the rendered report, showing the title, introduction and research questions](figures/report-top.png)
 
-The top of the report, with the introduction and the three research questions.
+
+At the top of the report we intro our data and three reasearch questions.
 
 ![Scatterplot of fastball velocity vs. ERA with a downward trend line](figures/chart-1.png)
 
-Finding 1: harder throwers have slightly lower ERAs, but the relationship is weak.
+Finding 1 - harder throwers tend to have a lower ERA, but the relationship is weak and there other confounding variables that affect it, not just Velo
 
 ![Bar chart of each metric's correlation with ERA](figures/chart-2.png)
 
-Finding 2: strikeout rate and whiff rate are the strongest predictors of ERA.
-
+Finding 2 - strikeout rate and whiff rate are the best metrics to use for predicting ERA but there are other metrics that affect it I.E whiff rate, meatball rate, groundball rate, So using Velo as a sole predictor isn't going to give accurate results.
 
 ## AI note
 
 We used Claude (Anthropic) to help draft a initial outline and clean up our messy work.
 
-" *Claude*, Anthropic, 13 Dec. 2026, claude.ai. 
+ *Claude*, Anthropic, 13 Dec. 2026, claude.ai. 
