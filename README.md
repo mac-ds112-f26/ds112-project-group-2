@@ -41,6 +41,6 @@ Finding 2: strikeout rate and whiff rate are the strongest predictors of ERA.
 
 ## AI note
 
-We used Claude (Anthropic) to help draft the report text and this README. We checked the numbers against our data.
+We used Claude (Anthropic) to help draft a initial outline and clean up our messy work.
 
-"Build the final report in index.qmd from our EDA" prompt, *Claude*, [model used], Anthropic, 13 Dec. 2026, claude.ai.
+" *Claude*, Anthropic, 13 Dec. 2026, claude.ai. 
