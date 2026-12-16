@@ -9,3 +9,14 @@ author: "Jack Brewer, Ben Beauvais"
 [Download the PM6 slides (PDF)](PM6_Presentation.pdf){target="_blank"}
 
 <iframe src="PM6_Presentation.pdf" width="100%" height="700" style="border: 1px solid #ccc;" title="PM6 presentation slides"></iframe>
+
+## PM6 Presentation Recording
+
+Recording of our PM6 presentation (about 7 minutes).
+
+[Download the recording (MP4)](PM6_Recording.mp4){target="_blank"}
+
+<video controls preload="metadata" width="100%" style="border: 1px solid #ccc;" title="PM6 presentation recording">
+  <source src="PM6_Recording.mp4" type="video/mp4">
+  Your browser does not support embedded video. Use the download link above.
+</video>

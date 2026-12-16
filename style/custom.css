@@ -95,6 +95,9 @@ h2 { border-bottom: 3px dashed var(--accent); padding-bottom: .2em; margin-top: 
 
 a { color: var(--accent); }
 
-#quarto-sidebar, .sidebar { background: var(--main); }
-.sidebar .sidebar-item-text, .sidebar .sidebar-title { color: #fff; }
-.sidebar-item-text.sidebar-link.active { color: var(--accent) !important; }
+#quarto-sidebar { background: var(--main); }
+#quarto-sidebar .sidebar-item-text, #quarto-sidebar .sidebar-title { color: #fff; }
+#quarto-sidebar .sidebar-item-text.sidebar-link.active { color: #ff8a9b !important; }
+/* right-hand "On this page" TOC stays on the cream page background */
+#quarto-margin-sidebar { background: transparent; }
+#TOC .nav-link.active, #TOC a.active { color: var(--accent) !important; border-left-color: var(--accent) !important; }

@@ -12,6 +12,7 @@ project:
   output-dir: docs
   resources:  # in case something was not included in rendered site automatically
     - appx/PM6_Presentation.pdf
+    - appx/PM6_Recording.mp4
   #   - "data/*"
   #   - "images/*"
 
