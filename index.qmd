@@ -31,6 +31,26 @@ This is especially effective because a pitcher who pitches in Colorado where the
 This report is for anyone curious about what makes a pitcher successful, including readers who do not follow baseball closely.
 Baseball terms are explained the first time they appear.
 
+## Presentation
+
+Our PM6 presentation: the recording (left) and the slides (right).
+
+```{=html}
+<div style="display:flex; flex-wrap:wrap; gap:1rem; margin:1rem 0;">
+  <div style="flex:1 1 380px; min-width:0;">
+    <video controls preload="metadata" style="width:100%; aspect-ratio:16/9; border:1px solid #ccc; background:#000;" title="PM6 presentation recording">
+      <source src="appx/PM6_Recording.mp4" type="video/mp4">
+      Your browser does not support embedded video.
+    </video>
+    <p style="font-size:.85em; margin:.25rem 0 0;"><a href="appx/PM6_Recording.mp4" target="_blank">Download the recording (MP4)</a></p>
+  </div>
+  <div style="flex:1 1 380px; min-width:0;">
+    <iframe src="appx/PM6_Presentation.pdf#view=FitH" style="width:100%; aspect-ratio:16/9; border:1px solid #ccc;" title="PM6 presentation slides"></iframe>
+    <p style="font-size:.85em; margin:.25rem 0 0;"><a href="appx/PM6_Presentation.pdf" target="_blank">Download the slides (PDF)</a></p>
+  </div>
+</div>
+```
+
 ## Research questions
 
 1. **Velocity and ERA:** Do pitchers who throw harder fastballs have lower ERAs?
