@@ -35,7 +35,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./eda/eda-member1.html" rel="next">
-<link href="./README.html" rel="prev">
 <link href="./assets/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/cookie-consent/cookie-consent.js"></script>
 <link href="site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
@@ -48,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-aa768d0510026dbab67ce2f8e698749f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7553b32665fa3647a2060d711caf3d1c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -109,7 +108,7 @@ cookieconsent.run({
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html"><span class="chapter-title">What Drives a Pitcher’s ERA? THE FINAL REPORT</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html"><span class="chapter-title">What Drives a Pitcher’s ERA?</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -147,12 +146,7 @@ cookieconsent.run({
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./README.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Intro</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">What Drives a Pitcher’s ERA? THE FINAL REPORT</span></a>
+  <a href="./index.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">What Drives a Pitcher’s ERA?</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -187,7 +181,7 @@ cookieconsent.run({
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./appx/proposal.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Proposal- PM1</span></a>
+  <a href="./appx/proposal.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Proposal</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -213,6 +207,7 @@ cookieconsent.run({
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#presentation" id="toc-presentation" class="nav-link" data-scroll-target="#presentation">Presentation</a></li>
   <li><a href="#research-questions" id="toc-research-questions" class="nav-link" data-scroll-target="#research-questions">Research questions</a></li>
   <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data">The data</a></li>
   <li><a href="#finding-1-velocity-and-era" id="toc-finding-1-velocity-and-era" class="nav-link" data-scroll-target="#finding-1-velocity-and-era">Finding 1: velocity and ERA</a></li>
@@ -247,7 +242,7 @@ cookieconsent.run({
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Wednesday, December 16, 2026</p>
+      <p class="date">Friday, December 18, 2026</p>
     </div>
   </div>
   
@@ -264,6 +259,23 @@ cookieconsent.run({
 <p>ERA is the number of earned runs a pitcher allow per 9 innings: so if a pitcher gives up a run over nine innings then his ERA is 1 and if a pitcher gives up 1 run in 1 inning then his ERA is 9. It is all normalized so pitchers who pitch more don’t have an advantage. It’s the most common used metric in Evaluating a pitcher, because a pitchers sole job is to prevent that becuase less runs means more wins for a ballclub. Teams will spend bucketloads of cash for pitchers with low ERA’s but its important to understand what makes a pitcher’s ERA low, not just that its low.</p>
 <p>The hard part is that ERA mixes together many things. Some are under the pitcher’s control, such as how hard he throws, how often he strikes batters out, and how often he walks them. Others are not, such as the defense behind him and plain luck on balls in play. Modern pitch-tracking data lets us measure the pitcher’s own skills directly and see which of them line up with ERA. This is especially effective because a pitcher who pitches in Colorado where the alltitude is higher which makes balls hit father and break less effective, so its important to normalize those stats across fields because certain fields have certain advantages.</p>
 <p>This report is for anyone curious about what makes a pitcher successful, including readers who do not follow baseball closely. Baseball terms are explained the first time they appear.</p>
+</section>
+<section id="presentation" class="level2">
+<h2 class="anchored" data-anchor-id="presentation">Presentation</h2>
+<p>Our PM6 presentation: the recording (left) and the slides (right).</p>
+<div style="display:flex; flex-wrap:wrap; gap:1rem; margin:1rem 0;">
+  <div style="flex:1 1 380px; min-width:0;">
+    <video controls="" preload="metadata" style="width:100%; aspect-ratio:16/9; border:1px solid #ccc; background:#000;" title="PM6 presentation recording">
+      <source src="appx/PM6_Recording.mp4" type="video/mp4">
+      Your browser does not support embedded video.
+    </video>
+    <p style="font-size:.85em; margin:.25rem 0 0;"><a href="appx/PM6_Recording.mp4" target="_blank">Download the recording (MP4)</a></p>
+  </div>
+  <div style="flex:1 1 380px; min-width:0;">
+    <iframe src="appx/PM6_Presentation.pdf#view=FitH" style="width:100%; aspect-ratio:16/9; border:1px solid #ccc;" title="PM6 presentation slides"></iframe>
+    <p style="font-size:.85em; margin:.25rem 0 0;"><a href="appx/PM6_Presentation.pdf" target="_blank">Download the slides (PDF)</a></p>
+  </div>
+</div>
 </section>
 <section id="research-questions" class="level2">
 <h2 class="anchored" data-anchor-id="research-questions">Research questions</h2>
@@ -293,23 +305,23 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
 </figcaption>
 <div aria-describedby="tbl-seasons-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="agwhprqnmx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#agwhprqnmx table {
+<div id="szlbkgerjj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#szlbkgerjj table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#agwhprqnmx thead, #agwhprqnmx tbody, #agwhprqnmx tfoot, #agwhprqnmx tr, #agwhprqnmx td, #agwhprqnmx th {
+#szlbkgerjj thead, #szlbkgerjj tbody, #szlbkgerjj tfoot, #szlbkgerjj tr, #szlbkgerjj td, #szlbkgerjj th {
   border-style: none;
 }
 
-#agwhprqnmx p {
+#szlbkgerjj p {
   margin: 0;
   padding: 0;
 }
 
-#agwhprqnmx .gt_table {
+#szlbkgerjj .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -335,12 +347,12 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-left-color: #D3D3D3;
 }
 
-#agwhprqnmx .gt_caption {
+#szlbkgerjj .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#agwhprqnmx .gt_title {
+#szlbkgerjj .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -352,7 +364,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-bottom-width: 0;
 }
 
-#agwhprqnmx .gt_subtitle {
+#szlbkgerjj .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -364,7 +376,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-top-width: 0;
 }
 
-#agwhprqnmx .gt_heading {
+#szlbkgerjj .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -376,13 +388,13 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-right-color: #D3D3D3;
 }
 
-#agwhprqnmx .gt_bottom_border {
+#szlbkgerjj .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#agwhprqnmx .gt_col_headings {
+#szlbkgerjj .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -397,7 +409,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-right-color: #D3D3D3;
 }
 
-#agwhprqnmx .gt_col_heading {
+#szlbkgerjj .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -417,7 +429,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   overflow-x: hidden;
 }
 
-#agwhprqnmx .gt_column_spanner_outer {
+#szlbkgerjj .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -429,15 +441,15 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   padding-right: 4px;
 }
 
-#agwhprqnmx .gt_column_spanner_outer:first-child {
+#szlbkgerjj .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#agwhprqnmx .gt_column_spanner_outer:last-child {
+#szlbkgerjj .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#agwhprqnmx .gt_column_spanner {
+#szlbkgerjj .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -449,11 +461,11 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   width: 100%;
 }
 
-#agwhprqnmx .gt_spanner_row {
+#szlbkgerjj .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#agwhprqnmx .gt_group_heading {
+#szlbkgerjj .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -479,7 +491,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   text-align: left;
 }
 
-#agwhprqnmx .gt_empty_group_heading {
+#szlbkgerjj .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -494,15 +506,15 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   vertical-align: middle;
 }
 
-#agwhprqnmx .gt_from_md > :first-child {
+#szlbkgerjj .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#agwhprqnmx .gt_from_md > :last-child {
+#szlbkgerjj .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#agwhprqnmx .gt_row {
+#szlbkgerjj .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -521,7 +533,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   overflow-x: hidden;
 }
 
-#agwhprqnmx .gt_stub {
+#szlbkgerjj .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -534,7 +546,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   padding-right: 5px;
 }
 
-#agwhprqnmx .gt_stub_row_group {
+#szlbkgerjj .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -548,15 +560,15 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   vertical-align: top;
 }
 
-#agwhprqnmx .gt_row_group_first td {
+#szlbkgerjj .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#agwhprqnmx .gt_row_group_first th {
+#szlbkgerjj .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#agwhprqnmx .gt_summary_row {
+#szlbkgerjj .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -566,16 +578,16 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   padding-right: 5px;
 }
 
-#agwhprqnmx .gt_first_summary_row {
+#szlbkgerjj .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#agwhprqnmx .gt_first_summary_row.thick {
+#szlbkgerjj .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#agwhprqnmx .gt_last_summary_row {
+#szlbkgerjj .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -585,7 +597,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-bottom-color: #D3D3D3;
 }
 
-#agwhprqnmx .gt_grand_summary_row {
+#szlbkgerjj .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -595,7 +607,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   padding-right: 5px;
 }
 
-#agwhprqnmx .gt_first_grand_summary_row {
+#szlbkgerjj .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -605,7 +617,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-top-color: #D3D3D3;
 }
 
-#agwhprqnmx .gt_last_grand_summary_row_top {
+#szlbkgerjj .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -615,11 +627,11 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-bottom-color: #D3D3D3;
 }
 
-#agwhprqnmx .gt_striped {
+#szlbkgerjj .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#agwhprqnmx .gt_table_body {
+#szlbkgerjj .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -628,7 +640,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-bottom-color: #D3D3D3;
 }
 
-#agwhprqnmx .gt_footnotes {
+#szlbkgerjj .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -642,7 +654,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-right-color: #D3D3D3;
 }
 
-#agwhprqnmx .gt_footnote {
+#szlbkgerjj .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -651,7 +663,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   padding-right: 5px;
 }
 
-#agwhprqnmx .gt_sourcenotes {
+#szlbkgerjj .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -665,7 +677,7 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   border-right-color: #D3D3D3;
 }
 
-#agwhprqnmx .gt_sourcenote {
+#szlbkgerjj .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -673,72 +685,72 @@ Table&nbsp;1: Number of pitcher-seasons, average ERA and average fastball veloci
   padding-right: 5px;
 }
 
-#agwhprqnmx .gt_left {
+#szlbkgerjj .gt_left {
   text-align: left;
 }
 
-#agwhprqnmx .gt_center {
+#szlbkgerjj .gt_center {
   text-align: center;
 }
 
-#agwhprqnmx .gt_right {
+#szlbkgerjj .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#agwhprqnmx .gt_font_normal {
+#szlbkgerjj .gt_font_normal {
   font-weight: normal;
 }
 
-#agwhprqnmx .gt_font_bold {
+#szlbkgerjj .gt_font_bold {
   font-weight: bold;
 }
 
-#agwhprqnmx .gt_font_italic {
+#szlbkgerjj .gt_font_italic {
   font-style: italic;
 }
 
-#agwhprqnmx .gt_super {
+#szlbkgerjj .gt_super {
   font-size: 65%;
 }
 
-#agwhprqnmx .gt_footnote_marks {
+#szlbkgerjj .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#agwhprqnmx .gt_asterisk {
+#szlbkgerjj .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#agwhprqnmx .gt_indent_1 {
+#szlbkgerjj .gt_indent_1 {
   text-indent: 5px;
 }
 
-#agwhprqnmx .gt_indent_2 {
+#szlbkgerjj .gt_indent_2 {
   text-indent: 10px;
 }
 
-#agwhprqnmx .gt_indent_3 {
+#szlbkgerjj .gt_indent_3 {
   text-indent: 15px;
 }
 
-#agwhprqnmx .gt_indent_4 {
+#szlbkgerjj .gt_indent_4 {
   text-indent: 20px;
 }
 
-#agwhprqnmx .gt_indent_5 {
+#szlbkgerjj .gt_indent_5 {
   text-indent: 25px;
 }
 
-#agwhprqnmx .katex-display {
+#szlbkgerjj .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#agwhprqnmx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#szlbkgerjj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -887,23 +899,23 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
 </figcaption>
 <div aria-describedby="tbl-giolito-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="mycfjovjrm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#mycfjovjrm table {
+<div id="fqczwazqbf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fqczwazqbf table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#mycfjovjrm thead, #mycfjovjrm tbody, #mycfjovjrm tfoot, #mycfjovjrm tr, #mycfjovjrm td, #mycfjovjrm th {
+#fqczwazqbf thead, #fqczwazqbf tbody, #fqczwazqbf tfoot, #fqczwazqbf tr, #fqczwazqbf td, #fqczwazqbf th {
   border-style: none;
 }
 
-#mycfjovjrm p {
+#fqczwazqbf p {
   margin: 0;
   padding: 0;
 }
 
-#mycfjovjrm .gt_table {
+#fqczwazqbf .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -929,12 +941,12 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-left-color: #D3D3D3;
 }
 
-#mycfjovjrm .gt_caption {
+#fqczwazqbf .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#mycfjovjrm .gt_title {
+#fqczwazqbf .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -946,7 +958,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-bottom-width: 0;
 }
 
-#mycfjovjrm .gt_subtitle {
+#fqczwazqbf .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -958,7 +970,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-top-width: 0;
 }
 
-#mycfjovjrm .gt_heading {
+#fqczwazqbf .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -970,13 +982,13 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-right-color: #D3D3D3;
 }
 
-#mycfjovjrm .gt_bottom_border {
+#fqczwazqbf .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#mycfjovjrm .gt_col_headings {
+#fqczwazqbf .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -991,7 +1003,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-right-color: #D3D3D3;
 }
 
-#mycfjovjrm .gt_col_heading {
+#fqczwazqbf .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1011,7 +1023,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   overflow-x: hidden;
 }
 
-#mycfjovjrm .gt_column_spanner_outer {
+#fqczwazqbf .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1023,15 +1035,15 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   padding-right: 4px;
 }
 
-#mycfjovjrm .gt_column_spanner_outer:first-child {
+#fqczwazqbf .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#mycfjovjrm .gt_column_spanner_outer:last-child {
+#fqczwazqbf .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#mycfjovjrm .gt_column_spanner {
+#fqczwazqbf .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1043,11 +1055,11 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   width: 100%;
 }
 
-#mycfjovjrm .gt_spanner_row {
+#fqczwazqbf .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#mycfjovjrm .gt_group_heading {
+#fqczwazqbf .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1073,7 +1085,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   text-align: left;
 }
 
-#mycfjovjrm .gt_empty_group_heading {
+#fqczwazqbf .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1088,15 +1100,15 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   vertical-align: middle;
 }
 
-#mycfjovjrm .gt_from_md > :first-child {
+#fqczwazqbf .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#mycfjovjrm .gt_from_md > :last-child {
+#fqczwazqbf .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#mycfjovjrm .gt_row {
+#fqczwazqbf .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1115,7 +1127,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   overflow-x: hidden;
 }
 
-#mycfjovjrm .gt_stub {
+#fqczwazqbf .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1128,7 +1140,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   padding-right: 5px;
 }
 
-#mycfjovjrm .gt_stub_row_group {
+#fqczwazqbf .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1142,15 +1154,15 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   vertical-align: top;
 }
 
-#mycfjovjrm .gt_row_group_first td {
+#fqczwazqbf .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#mycfjovjrm .gt_row_group_first th {
+#fqczwazqbf .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#mycfjovjrm .gt_summary_row {
+#fqczwazqbf .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1160,16 +1172,16 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   padding-right: 5px;
 }
 
-#mycfjovjrm .gt_first_summary_row {
+#fqczwazqbf .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#mycfjovjrm .gt_first_summary_row.thick {
+#fqczwazqbf .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#mycfjovjrm .gt_last_summary_row {
+#fqczwazqbf .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1179,7 +1191,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-bottom-color: #D3D3D3;
 }
 
-#mycfjovjrm .gt_grand_summary_row {
+#fqczwazqbf .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1189,7 +1201,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   padding-right: 5px;
 }
 
-#mycfjovjrm .gt_first_grand_summary_row {
+#fqczwazqbf .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1199,7 +1211,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-top-color: #D3D3D3;
 }
 
-#mycfjovjrm .gt_last_grand_summary_row_top {
+#fqczwazqbf .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1209,11 +1221,11 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-bottom-color: #D3D3D3;
 }
 
-#mycfjovjrm .gt_striped {
+#fqczwazqbf .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#mycfjovjrm .gt_table_body {
+#fqczwazqbf .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1222,7 +1234,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-bottom-color: #D3D3D3;
 }
 
-#mycfjovjrm .gt_footnotes {
+#fqczwazqbf .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1236,7 +1248,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-right-color: #D3D3D3;
 }
 
-#mycfjovjrm .gt_footnote {
+#fqczwazqbf .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1245,7 +1257,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   padding-right: 5px;
 }
 
-#mycfjovjrm .gt_sourcenotes {
+#fqczwazqbf .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1259,7 +1271,7 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   border-right-color: #D3D3D3;
 }
 
-#mycfjovjrm .gt_sourcenote {
+#fqczwazqbf .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1267,72 +1279,72 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   padding-right: 5px;
 }
 
-#mycfjovjrm .gt_left {
+#fqczwazqbf .gt_left {
   text-align: left;
 }
 
-#mycfjovjrm .gt_center {
+#fqczwazqbf .gt_center {
   text-align: center;
 }
 
-#mycfjovjrm .gt_right {
+#fqczwazqbf .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#mycfjovjrm .gt_font_normal {
+#fqczwazqbf .gt_font_normal {
   font-weight: normal;
 }
 
-#mycfjovjrm .gt_font_bold {
+#fqczwazqbf .gt_font_bold {
   font-weight: bold;
 }
 
-#mycfjovjrm .gt_font_italic {
+#fqczwazqbf .gt_font_italic {
   font-style: italic;
 }
 
-#mycfjovjrm .gt_super {
+#fqczwazqbf .gt_super {
   font-size: 65%;
 }
 
-#mycfjovjrm .gt_footnote_marks {
+#fqczwazqbf .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#mycfjovjrm .gt_asterisk {
+#fqczwazqbf .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#mycfjovjrm .gt_indent_1 {
+#fqczwazqbf .gt_indent_1 {
   text-indent: 5px;
 }
 
-#mycfjovjrm .gt_indent_2 {
+#fqczwazqbf .gt_indent_2 {
   text-indent: 10px;
 }
 
-#mycfjovjrm .gt_indent_3 {
+#fqczwazqbf .gt_indent_3 {
   text-indent: 15px;
 }
 
-#mycfjovjrm .gt_indent_4 {
+#fqczwazqbf .gt_indent_4 {
   text-indent: 20px;
 }
 
-#mycfjovjrm .gt_indent_5 {
+#fqczwazqbf .gt_indent_5 {
   text-indent: 25px;
 }
 
-#mycfjovjrm .katex-display {
+#fqczwazqbf .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#mycfjovjrm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fqczwazqbf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1805,9 +1817,6 @@ Table&nbsp;2: Lucas Giolito’s 2018 and 2019 seasons.
   </script>
 <nav class="page-navigation column-body">
   <div class="nav-page nav-page-previous">
-      <a href="./README.html" class="pagination-link" aria-label="Intro">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Intro</span></span>
-      </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./eda/eda-member1.html" class="pagination-link" aria-label="Jack Brewer">
