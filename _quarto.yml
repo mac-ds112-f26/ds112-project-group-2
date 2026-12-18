@@ -59,7 +59,6 @@ book:
     #     href: "https://link-to-tool"
 
   chapters:
-    - README.md
     - index.qmd
 
     - part: "EDA"

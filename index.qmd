@@ -1,5 +1,5 @@
 ---
-title: "What Drives a Pitcher's ERA? THE FINAL REPORT"
+title: "What Drives a Pitcher's ERA?"
 execute:
   echo: false
   warning: false
@@ -146,12 +146,15 @@ metric_labels <- c(
   edge_percent        = "Edge rate"
 )
 
+# Build one row per metric: its readable name and its correlation (r) with ERA.
+# map_dfr() loops over the metric column names and stacks the results into one table.
 cors <- map_dfr(names(metric_labels), \(p) {
   tibble(
-    metric = metric_labels[[p]],
-    r = cor(pitchers[[p]], pitchers$p_era, use = "complete.obs")
+    metric = metric_labels[[p]],                                      # readable label for the plot
+    r = cor(pitchers[[p]], pitchers$p_era, use = "complete.obs")      # correlation of this metric with ERA, skipping missing values
   )
 }) |>
+  # r < 0: the metric goes with a lower ERA (good); r > 0: a higher ERA (bad). This sets the bar colors.
   mutate(direction = if_else(r < 0, "Lower ERA", "Higher ERA"))
 
 ggplot(cors, aes(x = r, y = fct_reorder(metric, r), fill = direction)) +
