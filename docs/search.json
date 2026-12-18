@@ -6,7 +6,7 @@
     "section": "",
     "text": "Introduction\nERA is the number of earned runs a pitcher allow per 9 innings: so if a pitcher gives up a run over nine innings then his ERA is 1 and if a pitcher gives up 1 run in 1 inning then his ERA is 9. It is all normalized so pitchers who pitch more don’t have an advantage. It’s the most common used metric in Evaluating a pitcher, because a pitchers sole job is to prevent that becuase less runs means more wins for a ballclub. Teams will spend bucketloads of cash for pitchers with low ERA’s but its important to understand what makes a pitcher’s ERA low, not just that its low.\nThe hard part is that ERA mixes together many things. Some are under the pitcher’s control, such as how hard he throws, how often he strikes batters out, and how often he walks them. Others are not, such as the defense behind him and plain luck on balls in play. Modern pitch-tracking data lets us measure the pitcher’s own skills directly and see which of them line up with ERA. This is especially effective because a pitcher who pitches in Colorado where the alltitude is higher which makes balls hit father and break less effective, so its important to normalize those stats across fields because certain fields have certain advantages.\nThis report is for anyone curious about what makes a pitcher successful, including readers who do not follow baseball closely. Baseball terms are explained the first time they appear.",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>What Drives a Pitcher's ERA? THE FINAL REPORT</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>What Drives a Pitcher's ERA?</span>"
     ]
   },
   {
@@ -16,7 +16,7 @@
     "section": "Presentation",
     "text": "Presentation\nOur PM6 presentation: the recording (left) and the slides (right).\n\n  \n    \n      \n      Your browser does not support embedded video.\n    \n    Download the recording (MP4)\n  \n  \n    \n    Download the slides (PDF)",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>What Drives a Pitcher's ERA? THE FINAL REPORT</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>What Drives a Pitcher's ERA?</span>"
     ]
   },
   {
@@ -26,7 +26,7 @@
     "section": "Research questions",
     "text": "Research questions\n\nVelocity and ERA: Do pitchers who throw harder fastballs have lower ERAs?\nBest predictor: Which pitching metric is most closely related to ERA?\nERA vs. expected ERA: How closely does a pitcher’s actual ERA match his expected ERA (xERA), and what does a gap between the two tell us?",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>What Drives a Pitcher's ERA? THE FINAL REPORT</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>What Drives a Pitcher's ERA?</span>"
     ]
   },
   {
@@ -36,7 +36,7 @@
     "section": "The data",
     "text": "The data\nThe data comes from MLB’s Statcast pitch-tracking system, downloaded from the Baseball Savant website. It covers the 2016 to 2023 seasons. Each row is one pitcher in one season (a “pitcher-season”), for a total of 878 pitcher-seasons from 327 different pitchers. Many pitchers appear in more than one season.\nEach season includes only the top 100 to 125 pitchers by innings pitched, so almost all of them (865 of 878 rows) are starting pitchers, not relievers, which s important because what makes a reliver good is entirely different then a starter. A reliver has to come in and pitch 1 maybe 2 innings so they can empty the tank, while a starter is expected to go 6+ innings and last over a longer period of time. Expected ERA (xERA) comes from Baseball Savant’s expected-statistics leaderboard and was joined onto the pitcher data by player and year, basically normalizes stats.\nThe variables used most in this report are:\n\nERA: earned runs allowed per nine innings (lower is better),a pitcher with a 2 era gives up 2 runs per 9 innings while a pitcher with a 5 gives up 5 per nine innings.\nFastball velocity: the average speed of the pitcher’s fastballs, in miles per hour, unlike golf the faster is better its just shortens the batters time to react to each pitch.\nStrikeout rate: the percentage of batters faced who strike out.\nWhiff rate: the percentage of swings that miss the ball completely.\nxERA: the ERA a pitcher “should” have based on the quality of contact he allowed, his strikeouts and his walks, removing the effects of defense and luck, very good for normalization.\n\n\n\n\n\nTable 1: Number of pitcher-seasons, average ERA and average fastball velocity in each season.\n\n\n\n\n\n\n\n\n\nSeason\nPitcher-seasons\nAverage ERA\nAverage fastball velocity (mph)\n\n\n\n\n2016\n125\n4.15\n92.03\n\n\n2017\n119\n4.25\n91.94\n\n\n2018\n121\n3.97\n92.01\n\n\n2019\n108\n4.23\n92.12\n\n\n2020\n101\n4.05\n92.20\n\n\n2021\n99\n4.07\n92.57\n\n\n2022\n105\n3.74\n92.68\n\n\n2023\n100\n4.11\n92.93\n\n\n\n2020 was a shortened 60-game season, so pitchers threw fewer innings.",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>What Drives a Pitcher's ERA? THE FINAL REPORT</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>What Drives a Pitcher's ERA?</span>"
     ]
   },
   {
@@ -46,7 +46,7 @@
     "section": "Finding 1: velocity and ERA",
     "text": "Finding 1: velocity and ERA\n\n\n\n\n\n\n\n\nFigure 1: Fastball velocity vs. ERA, 2016-2023. Each point is one pitcher-season; the line is a linear trend.\n\n\n\n\n\nThere is a downwards relationship between fastball velocity and ERA, as shown by the trend line. The line ranges from 83 mph to 98 mph, and ERA ranges from 4.90 to 3.60. Thus, a pitcher is expected to give up 0.09 less runs per 1 mph gained.\nThis relationship is rather weak though. The r of -0.22 indicates a moderately weak negative relationship, and the r^2 value of 0.05 tells us that velocity only explains about 5% of the variation in ERA. Pitchers who throw the same speed can have ERAs that differ by 3 runs or more. For example, pitchers averaging about 92 mph have ERAs anywhere from about 2.2 to 7.0. Very few pitchers in the data throw slowly: only 22 of 878 pitcher-seasons average under 87 mph, so the left end of the trend line rests on little data.\nVelocity also rose league-wide, from an average of about 92.0 mph in 2016 to 92.9 mph in 2023 (Table 1), while average ERA showed no clear trend. Throwing hard helps, but it is far from the whole story.",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>What Drives a Pitcher's ERA? THE FINAL REPORT</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>What Drives a Pitcher's ERA?</span>"
     ]
   },
   {
@@ -56,7 +56,7 @@
     "section": "Finding 2: which metric predicts ERA best",
     "text": "Finding 2: which metric predicts ERA best\n\n\n\n\n\n\n\n\nFigure 2: Correlation of each pitching metric with ERA, 2016-2023. Negative bars go with lower (better) ERA; positive bars go with higher (worse) ERA.\n\n\n\n\n\nStrikeout rate is the strongest single predictor of ERA (correlation about -0.54), followed by whiff rate (about -0.44). Pitchers who make batters miss give up fewer runs. This is because a pitcher who doesn’t let the ball go in to play is less likely to get unlucky. Just striking batters out removes the human error on defence.\nThe next strongest metrics describe how hard the ball is hit when batters do make contact. Barrel rate (about +0.37), average exit velocity (about +0.34) and hard-hit rate (about +0.34) all go with a higher ERA. A “barrel” is a ball hit at the speed and angle most likely to become an extra-base hit, and more likely to induce errors. Walk rate is also positive (about +0.28).\nThe “raw stuff” metrics matter much less: fastball velocity (-0.22) and fastball spin (-0.23) each explain only about 5% of the variation in ERA. Missing bats and avoiding hard contact are more closely tied to ERA than how hard or how much a pitcher spins the ball.\nThe raw ability off a pitcher like velo (-.22) and spin (-0.23) only explain about 5% of variaiton in ERA. Missing bats and avoiding hard contact is makes a pitcher better.",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>What Drives a Pitcher's ERA? THE FINAL REPORT</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>What Drives a Pitcher's ERA?</span>"
     ]
   },
   {
@@ -66,7 +66,7 @@
     "section": "Finding 3: ERA vs. expected ERA",
     "text": "Finding 3: ERA vs. expected ERA\n\n\n\n\n\n\n\n\nFigure 3: Observed ERA vs. expected ERA (xERA), 2016-2023. Points on the dashed line have ERA exactly equal to xERA; the solid line is the fitted trend.\n\n\n\n\n\nHow well does Baseball Savant’s expected ERA model track observed ERA? As it turns out, xERA tracks actual ERA closely (correlation about 0.77), so it is a good guide to how well a pitcher really pitched. But the two are not the same. The typical gap between a pitcher’s ERA and his xERA is about 0.65 runs, and in 100 of the 878 pitcher-seasons the gap is a full run or more.\nPitchers in this data usually beat their xERA: the average ERA is 4.07 while the average xERA is 4.27, and 550 of 878 pitcher-seasons (63%) have an ERA below their xERA. This is strongest for pitchers with a high xERA. Among pitcher-seasons with an xERA of 5.5 or more, the actual ERA came in about 0.44 runs lower on average. One possible reason is that a pitcher who is pitching badly, and getting bad results, tends to lose his rotation spot, so he falls below the innings cutoff and never makes it into this data. Additionally, there are other factors that could explain this gap, such as exceptional fielding from a defense.\nA big gap between ERA and xERA suggests luck, good or bad, rather than a real change in skill.",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>What Drives a Pitcher's ERA? THE FINAL REPORT</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>What Drives a Pitcher's ERA?</span>"
     ]
   },
   {
@@ -76,7 +76,7 @@
     "section": "A Pitcher’s Story: Lucas Giolito",
     "text": "A Pitcher’s Story: Lucas Giolito\n\n\n\n\nTable 2: Lucas Giolito’s 2018 and 2019 seasons.\n\n\n\n\n\n\n\n\n\nSeason\nERA\nxERA\nStrikeout rate (%)\nWhiff rate (%)\nFastball velocity (mph)\n\n\n\n\n2018\n6.13\n5.26\n16.1\n21.4\n92.4\n\n\n2019\n3.41\n3.48\n32.3\n32.4\n94.2\n\n\n\n\n\n\n\n\n\n\nLucas Giolito pitched on the Chicago White Sox and shows all three findings which makes it a fund case study. In 2018 his ERA was horrendus at 6.13, the singular worst of the 121 pitchers in the data set in 2018, with a XERA of 5.26 which was massively over the mean aswell and a strikeout rate of only 16.1% which was the bottom 1/3 of all pitcher that year. In 2019 his ERA fell to 3.41 which is insaney good amount pitcher that year and its fun to look at why that massive improvement happened.\nHis fastball got faster, from 92.4 to 94.2 mph, but that 1.8 mph gain alone would only predict an ERA drop of about 0.15 runs based on Finding 1, so it was more than just that. The bigger change was in missed bats: his strikeout rate doubled from 16.1% to 32.3%, and his whiff rate rose from 21.4% to 32.4%, which is what we think drive ERA which his huge. His xERA (3.48) also fell along with his ERA, which means the improvement was real, not luck. That matches Finding 3: in 2019 his ERA and xERA were almost the same.",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>What Drives a Pitcher's ERA? THE FINAL REPORT</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>What Drives a Pitcher's ERA?</span>"
     ]
   },
   {
@@ -86,7 +86,7 @@
     "section": "Limitations",
     "text": "Limitations\n\nMostly starters. The data only includes the top 100 to 125 pitchers by innings each season, so the results may not apply to relievers or to pitchers who did not pitch enough to qualify. Taking a look at relivers would open us up to entirely different questions because relievers are fundamentaly different than starters.\nCorrelation is not causation. The metrics overlap (velocity helps create whiffs, and whiffs create strikeouts), and each comparison looks at one metric at a time. We cannot say which metric causes a lower ERA.\nRepeated pitchers. Many pitchers appear in several seasons, so the 878 rows are not independent observations, like Lucas Giolito.\nOne example is not proof. Giolito’s story fits the findings, but a single pitcher cannot show that the same pattern holds for everyone, he is just looking at one individual we would have to run more cases to see if our findings hold.",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>What Drives a Pitcher's ERA? THE FINAL REPORT</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>What Drives a Pitcher's ERA?</span>"
     ]
   },
   {
@@ -96,57 +96,7 @@
     "section": "Conclusion",
     "text": "Conclusion\n\nVelocity and ERA: Harder throwers have slightly lower ERAs, but the link is weak; velocity explains only about 5% of the variation in ERA.\nBest predictor: Strikeout rate is the strongest single predictor of ERA, followed by whiff rate, then the hard-contact metrics. Missing bats matters more than raw velocity or spin.\nERA vs. xERA: Baseball Savant’s ERA model is solid. Actual ERA follows xERA closely, but individual pitchers can differ by a run or more, and that gap is mostly luck. Pitchers in this data tend to beat their xERA, especially those with a high xERA.",
     "crumbs": [
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>What Drives a Pitcher's ERA? THE FINAL REPORT</span>"
-    ]
-  },
-  {
-    "objectID": "README.html",
-    "href": "README.html",
-    "title": "Intro",
-    "section": "",
-    "text": "What is this repo about?\nThis is the final project for DS 112 (Group 2) by Jack Brewer and Ben Beauvais. We are trying to figure out whether a MLB pitcher’s ERA is most affected by: whether its throwing harder or if there is other metrics that better predict ERA\nThe data is MLB Statcast data from Baseball Savant for 2016 to 2023: 878 pitcher-seasons from 327 pitchers (the top 100 to 125 pitchers by innings each season, so entirely startes, no relievers pitched enough innings to qualify).\nFolder map: index.qmd is the final report, data/ holds the raw and cleaned data (data/clean-data.qmd builds data/processed/pitchers_2016_2023.csv), eda/ has each member’s exploratory analysis, appx/ and wa/ hold the proposal, case study and written assignments, figures/ has the screenshots below, and docs/ is the rendered website.",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Intro</span>"
-    ]
-  },
-  {
-    "objectID": "README.html#software-needed",
-    "href": "README.html#software-needed",
-    "title": "Intro",
-    "section": "Software needed",
-    "text": "Software needed\n\nR: 4.6.1\nRStudio: 2026.8.2.200\nQuarto: 1.9.38\nR packages: tidyverse (2.0.0), gt (1.4.0), DataExplorer (0.9.0), renv (to restore package versions)",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Intro</span>"
-    ]
-  },
-  {
-    "objectID": "README.html#how-to-run-it",
-    "href": "README.html#how-to-run-it",
-    "title": "Intro",
-    "section": "How to run it",
-    "text": "How to run it\n\nClone the repo (in GitHub Desktop: File → Clone repository, or git clone https://github.com/mac-ds112-f26/ds112-project-group-2).\nOpen project.Rproj in RStudio.\nIn the Console, run renv::restore() and answer yes to install the package versions in renv.lock.\nOpen index.qmd and click Render.\nThe rendered report is saved to docs/index.html. Open it in a web browser.",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Intro</span>"
-    ]
-  },
-  {
-    "objectID": "README.html#expected-output-thoughts-before-our-investigation",
-    "href": "README.html#expected-output-thoughts-before-our-investigation",
-    "title": "Intro",
-    "section": "Expected output (thoughts before our investigation)",
-    "text": "Expected output (thoughts before our investigation)\n\n\n\nTop of the rendered report, showing the title, introduction and research questions\n\n\nAt the top of the report we intro our data and three reasearch questions.\n\n\n\nScatterplot of fastball velocity vs. ERA with a downward trend line\n\n\nFinding 1 - harder throwers tend to have a lower ERA, but the relationship is weak and there other confounding variables that affect it, not just Velo\n\n\n\nBar chart of each metric’s correlation with ERA\n\n\nFinding 2 - strikeout rate and whiff rate are the best metrics to use for predicting ERA but there are other metrics that affect it I.E whiff rate, meatball rate, groundball rate, So using Velo as a sole predictor isn’t going to give accurate results.",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Intro</span>"
-    ]
-  },
-  {
-    "objectID": "README.html#ai-note",
-    "href": "README.html#ai-note",
-    "title": "Intro",
-    "section": "AI note",
-    "text": "AI note\nWe used Claude (Anthropic) to help draft a initial outline and clean up our messy work.\nClaude, Anthropic, 13 Dec. 2026, claude.ai.",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Intro</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>What Drives a Pitcher's ERA?</span>"
     ]
   },
   {
@@ -157,7 +107,7 @@
     "text": "Code\nlibrary(DataExplorer)\nlibrary(tidyverse)\n\nbaseball_full &lt;- read.csv(\"2023-mlb-statcast-pitchers copy.csv\")\n\nbaseball &lt;- baseball_full %&gt;%\n  select( last_name..first_name, year, player_age, pitch_hand, in_zone_percent, edge_percent, meatball_percent, woba, p_era, on_base_plus_slg, bb_percent, k_percent, whiff_percent, fastball_avg_speed, fastball_avg_spin, fastball_avg_break_x, fastball_avg_break_z, breaking_avg_speed, breaking_avg_spin, breaking_avg_break_x, breaking_avg_break_z, offspeed_avg_speed, offspeed_avg_spin, offspeed_avg_break_x, offspeed_avg_break_z)\n\nhead(baseball)\n\n\n  last_name..first_name year player_age pitch_hand in_zone_percent edge_percent\n1         Greinke, Zack 2023         39          R            49.0         42.4\n2     Verlander, Justin 2023         40          R            50.7         44.8\n3            Hill, Rich 2023         43          L            52.5         43.5\n4       Morton, Charlie 2023         39          R            45.2         41.2\n5         Scherzer, Max 2023         38          R            50.9         43.9\n6           Lynn, Lance 2023         36          R            47.6         42.3\n  meatball_percent  woba p_era on_base_plus_slg bb_percent k_percent\n1              7.8 0.332  5.06            0.779        3.9      16.4\n2              8.1 0.284  3.22            0.652        6.7      21.5\n3              8.3 0.359  5.41            0.838        8.8      19.5\n4              6.7 0.318  3.64            0.715       11.6      25.6\n5              7.5 0.298  3.77            0.689        7.2      28.0\n6              6.8 0.347  5.73            0.812        8.3      23.6\n  whiff_percent fastball_avg_speed fastball_avg_spin fastball_avg_break_x\n1          17.3               89.0              2262                 -5.3\n2          22.5               94.3              2428                 -8.0\n3          19.3               86.8              2230                  4.4\n4          32.2               93.8              2313                -11.8\n5          28.6               92.8              2367                 -8.6\n6          28.7               91.2              2441                 -2.8\n  fastball_avg_break_z breaking_avg_speed breaking_avg_spin\n1                -22.3               76.4              2442\n2                -12.2               83.1              2602\n3                -22.8               71.8              2594\n4                -21.7               82.3              3088\n5                -17.7               80.3              2477\n6                -22.6               81.8              2488\n  breaking_avg_break_x breaking_avg_break_z offspeed_avg_speed\n1                 12.7                -50.2               86.5\n2                  5.5                -43.8               85.2\n3                -17.3                -63.8               83.0\n4                 13.6                -48.3               86.0\n5                  8.3                -46.1               83.8\n6                  9.4                -42.7               84.9\n  offspeed_avg_spin offspeed_avg_break_x offspeed_avg_break_z\n1              1758                -13.2                -32.1\n2              1824                -15.4                -28.9\n3              1628                 12.1                -33.6\n4              2131                -17.2                -36.7\n5              1365                -14.4                -36.1\n6              1804                -14.1                -31.7\n\n\n\n\nCode\nplot_intro(baseball)       \n\n\n\n\n\n\n\n\n\nCode\nplot_missing(baseball)      \n\n\n\n\n\n\n\n\n\nCode\nplot_histogram(baseball)   \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nplot_bar(baseball)         \n\n\n\n\n\n\n\n\n\nCode\nplot_correlation(baseball)",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Jack Brewer</span>"
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Jack Brewer</span>"
     ]
   },
   {
@@ -168,7 +118,7 @@
     "text": "Know the data\nThis EDA uses the cleaned Statcast pitcher data (data/processed/pitchers_2016_2023.csv, made by data/clean-data.qmd). Each row is one pitcher in one season, 2016-2023.\nCode\ndim(pitchers)\n\n\n[1] 878 252\n\n\nCode\npitchers |&gt; count(year)\n\n\n# A tibble: 8 × 2\n   year     n\n  &lt;dbl&gt; &lt;int&gt;\n1  2016   125\n2  2017   119\n3  2018   121\n4  2019   108\n5  2020   101\n6  2021    99\n7  2022   105\n8  2023   100\n\n\nCode\npitchers |&gt;\n  select(p_era, fastball_avg_speed, fastball_avg_spin, whiff_percent,\n         k_percent, bb_percent, ip, player_age, meatball_percent) |&gt;\n  summary()\n\n\n     p_era       fastball_avg_speed fastball_avg_spin whiff_percent  \n Min.   :1.630   Min.   :82.90      Min.   :1859      Min.   :12.50  \n 1st Qu.:3.380   1st Qu.:90.90      1st Qu.:2129      1st Qu.:21.30  \n Median :4.030   Median :92.30      Median :2234      Median :24.00  \n Mean   :4.074   Mean   :92.29      Mean   :2233      Mean   :24.35  \n 3rd Qu.:4.688   3rd Qu.:93.90      3rd Qu.:2329      3rd Qu.:26.98  \n Max.   :7.020   Max.   :98.90      Max.   :2819      Max.   :40.70  \n   k_percent       bb_percent           ip           player_age  \n Min.   :10.40   Min.   : 2.000   Min.   : 41.67   Min.   :21.0  \n 1st Qu.:18.93   1st Qu.: 6.100   1st Qu.:130.00   1st Qu.:26.0  \n Median :21.75   Median : 7.400   Median :155.67   Median :28.0  \n Mean   :22.40   Mean   : 7.521   Mean   :149.81   Mean   :28.7  \n 3rd Qu.:25.57   3rd Qu.: 8.800   3rd Qu.:179.67   3rd Qu.:31.0  \n Max.   :41.10   Max.   :17.900   Max.   :230.00   Max.   :45.0  \n meatball_percent\n Min.   : 3.400  \n 1st Qu.: 6.500  \n Median : 7.300  \n Mean   : 7.195  \n 3rd Qu.: 7.900  \n Max.   :10.700",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Ben Beauvais</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ben Beauvais</span>"
     ]
   },
   {
@@ -179,7 +129,7 @@
     "text": "NoteReflection\n\n\n\n\nThere are 878 pitcher-seasons but only 327 different pitchers, because most pitchers appear in several seasons (59 appear in 5 or more, and one appears in 8). The rows are not independent.\nEach season only includes the top ~100 to 125 pitchers by innings, so these are regular starters, not all MLB pitchers.\nERA ranges from 1.63 to 7.02, with a median of about 4.03.\nFastball velocity ranges from about 83 to 99 mph, with a median of about 92 mph.\n\n\n\n\nERA and fastball velocity on their own\n\n\nCode\nggplot(pitchers, aes(x = p_era)) +\n  geom_histogram(binwidth = 0.25, color = \"white\") +\n  labs(x = \"ERA\", y = \"Number of pitcher-seasons\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n\nCode\nggplot(pitchers, aes(x = fastball_avg_speed)) +\n  geom_histogram(binwidth = 0.5, color = \"white\") +\n  labs(x = \"Average fastball velocity (mph)\", y = \"Number of pitcher-seasons\") +\n  theme_minimal()",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Ben Beauvais</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ben Beauvais</span>"
     ]
   },
   {
@@ -190,7 +140,7 @@
     "text": "Research question 1: velocity and ERA\n\n\nCode\nggplot(pitchers, aes(x = fastball_avg_speed, y = p_era)) +\n  geom_point(alpha = 0.3) +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  labs(x = \"Average fastball velocity (mph)\", y = \"ERA\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nCode\ncor(pitchers$fastball_avg_speed, pitchers$p_era)\n\n\n[1] -0.2219543\n\n\nCode\ncoef(lm(p_era ~ fastball_avg_speed, data = pitchers))\n\n\n       (Intercept) fastball_avg_speed \n        11.9793799         -0.0856576 \n\n\n\n\n\n\n\n\nNoteReflection\n\n\n\n\nThere is a weak negative relationship: harder-throwing pitchers have somewhat lower ERA (correlation about -0.22).\nThe slope is about -0.09 ERA per mph, so a pitcher who throws 5 mph harder has an ERA about 0.4 lower on average.\nVelocity only explains about 5% of the variation in ERA, and the points are widely spread, so velocity alone does not decide ERA.\n\n\n\n\nHas velocity changed over time?\n\n\nCode\npitchers |&gt;\n  group_by(year) |&gt;\n  summarize(n = n(),\n            mean_era = mean(p_era),\n            mean_velocity = mean(fastball_avg_speed))\n\n\n# A tibble: 8 × 4\n   year     n mean_era mean_velocity\n  &lt;dbl&gt; &lt;int&gt;    &lt;dbl&gt;         &lt;dbl&gt;\n1  2016   125     4.15          92.0\n2  2017   119     4.25          91.9\n3  2018   121     3.97          92.0\n4  2019   108     4.23          92.1\n5  2020   101     4.05          92.2\n6  2021    99     4.07          92.6\n7  2022   105     3.74          92.7\n8  2023   100     4.11          92.9\n\n\n\n\n\n\n\n\nNoteReflection\n\n\n\n\nAverage fastball velocity rose from about 92.0 mph in 2016 to about 92.9 mph in 2023, while average ERA moves around between about 3.7 and 4.3 with no clear trend.\nSo league-wide velocity going up has not meant ERA going down.",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Ben Beauvais</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ben Beauvais</span>"
     ]
   },
   {
@@ -201,7 +151,7 @@
     "text": "Research question 2: which metric best predicts ERA?\nI compare metrics a pitcher controls or produces (not woba or xwoba, which are results against batters and are almost the same thing as ERA).\n\n\nCode\npredictors &lt;- c(\"fastball_avg_speed\", \"fastball_avg_spin\", \"whiff_percent\",\n                \"k_percent\", \"bb_percent\", \"hard_hit_percent\",\n                \"barrel_batted_rate\", \"exit_velocity_avg\", \"f_strike_percent\",\n                \"groundballs_percent\", \"meatball_percent\", \"edge_percent\")\n\ncors &lt;- map_dfr(predictors, \\(p) {\n  tibble(metric = p,\n         r = cor(pitchers[[p]], pitchers$p_era, use = \"complete.obs\"))\n}) |&gt;\n  mutate(r_squared = r^2) |&gt;\n  arrange(desc(r_squared))\n\ncors\n\n\n# A tibble: 12 × 3\n   metric                    r r_squared\n   &lt;chr&gt;                 &lt;dbl&gt;     &lt;dbl&gt;\n 1 k_percent           -0.536    0.287  \n 2 whiff_percent       -0.444    0.197  \n 3 barrel_batted_rate   0.367    0.135  \n 4 exit_velocity_avg    0.342    0.117  \n 5 hard_hit_percent     0.339    0.115  \n 6 bb_percent           0.280    0.0782 \n 7 fastball_avg_spin   -0.225    0.0508 \n 8 fastball_avg_speed  -0.222    0.0493 \n 9 f_strike_percent    -0.185    0.0341 \n10 groundballs_percent -0.136    0.0185 \n11 meatball_percent    -0.0606   0.00367\n12 edge_percent        -0.0356   0.00127\n\n\n\n\nCode\nggplot(cors, aes(x = r, y = fct_reorder(metric, r))) +\n  geom_col() +\n  labs(x = \"Correlation with ERA\", y = NULL) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n\nCode\nggplot(pitchers, aes(x = k_percent, y = p_era)) +\n  geom_point(alpha = 0.3) +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  labs(x = \"Strikeout percentage\", y = \"ERA\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nHow related are the metrics to each other?\n\n\nCode\npitchers |&gt;\n  select(fastball_avg_speed, fastball_avg_spin, whiff_percent, k_percent, bb_percent) |&gt;\n  cor(use = \"complete.obs\") |&gt;\n  round(2)\n\n\n                   fastball_avg_speed fastball_avg_spin whiff_percent k_percent\nfastball_avg_speed               1.00              0.22          0.43      0.46\nfastball_avg_spin                0.22              1.00          0.38      0.44\nwhiff_percent                    0.43              0.38          1.00      0.88\nk_percent                        0.46              0.44          0.88      1.00\nbb_percent                       0.10             -0.03          0.06     -0.07\n                   bb_percent\nfastball_avg_speed       0.10\nfastball_avg_spin       -0.03\nwhiff_percent            0.06\nk_percent               -0.07\nbb_percent               1.00\n\n\n\n\n\n\n\n\nNoteReflection\n\n\n\n\nStrikeout percentage is the best single predictor (correlation about -0.54, explaining about 29% of ERA), followed by whiff percentage (about -0.44, about 20%).\nContact-quality metrics come next: barrel rate (about +0.37), exit velocity (about +0.34) and hard-hit percentage (about +0.34), where higher means worse.\nWalk percentage is positive (about +0.28), and velocity and spin are weaker (both about -0.22), explaining only about 5% each.\nMissing bats and limiting hard contact matter more for ERA than raw stuff like velocity or spin.\nThese are single-variable comparisons, and the metrics overlap (strikeouts and whiffs are closely related, and velocity can help create whiffs), so the table can’t say which metric causes lower ERA. A model with several predictors is a next step.",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Ben Beauvais</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ben Beauvais</span>"
     ]
   },
   {
@@ -212,7 +162,7 @@
     "text": "Research question 3: expected vs. observed ERA\nExpected ERA (xera) comes from the Baseball Savant expected-statistics leaderboard and is joined onto the pitcher data in data/clean-data.qmd. era_minus_xera is observed ERA minus expected ERA, so a negative number means the pitcher did better than expected.\n\n\nCode\nggplot(pitchers, aes(x = xera, y = p_era)) +\n  geom_point(alpha = 0.3) +\n  geom_abline(slope = 1, intercept = 0, linetype = \"dashed\") +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  labs(x = \"Expected ERA (xERA)\", y = \"Observed ERA\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nCode\ncor(pitchers$xera, pitchers$p_era)\n\n\n[1] 0.7695964\n\n\nCode\npitchers |&gt;\n  summarize(mean_era = mean(p_era),\n            mean_xera = mean(xera),\n            mean_diff = mean(era_minus_xera),\n            share_era_below_xera = mean(p_era &lt; xera),\n            typical_gap = sqrt(mean(era_minus_xera^2)))\n\n\n# A tibble: 1 × 5\n  mean_era mean_xera mean_diff share_era_below_xera typical_gap\n     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;                &lt;dbl&gt;       &lt;dbl&gt;\n1     4.07      4.27    -0.192                0.626       0.654\n\n\nWho beat or missed their expected ERA the most?\n\n\nCode\npitchers |&gt;\n  arrange(era_minus_xera) |&gt;\n  select(player_name, year, p_era, xera, era_minus_xera) |&gt;\n  head(5)\n\n\n# A tibble: 5 × 5\n  player_name      year p_era  xera era_minus_xera\n  &lt;chr&gt;           &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;          &lt;dbl&gt;\n1 Cease, Dylan     2020  4.01  6.86          -2.85\n2 Kuhl, Chad       2020  4.27  6.69          -2.42\n3 Davies, Zach     2020  2.73  5.13          -2.4 \n4 Walker, Taijuan  2020  2.7   5             -2.3 \n5 Keuchel, Dallas  2020  1.99  4.27          -2.28\n\n\nCode\npitchers |&gt;\n  arrange(desc(era_minus_xera)) |&gt;\n  select(player_name, year, p_era, xera, era_minus_xera) |&gt;\n  head(5)\n\n\n# A tibble: 5 × 5\n  player_name     year p_era  xera era_minus_xera\n  &lt;chr&gt;          &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;          &lt;dbl&gt;\n1 Weaver, Luke    2020  6.58  4.73           1.85\n2 Kikuchi, Yusei  2020  5.17  3.33           1.84\n3 Lyles, Jordan   2020  7.02  5.37           1.65\n4 Heaney, Andrew  2021  5.83  4.38           1.45\n5 Boyd, Matthew   2020  6.71  5.27           1.44\n\n\n\n\n\n\n\n\nNoteReflection\n\n\n\n\nExpected and observed ERA are strongly related (correlation about 0.77), and the points follow the dashed line, so xERA is a reasonable guide to a pitcher’s ERA.\nThe two are far from identical. The typical gap between a pitcher’s ERA and his xERA is about 0.65 runs, which is large compared with the whole spread of ERAs (about 1.6 to 7.0).\nOn average pitchers in this data beat their xERA (mean ERA about 4.07 vs. mean xERA about 4.27), and about 63% of pitcher-seasons (550 of 878) have an ERA below their xERA. One possible reason, which I have not tested, is that this data only includes pitchers with enough innings to stay in the rotation, who may be better than average at preventing runs.\nThe tables show the biggest over- and under-performers. Looking at whether the same pitchers show up again in the next season would tell us whether the gap is skill or luck.",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Ben Beauvais</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ben Beauvais</span>"
     ]
   },
   {
@@ -223,7 +173,7 @@
     "text": "Other things I noticed\n\n\nCode\npitchers |&gt;\n  group_by(starter) |&gt;\n  summarize(n = n(), mean_era = mean(p_era),\n            mean_velocity = mean(fastball_avg_speed), mean_ip = mean(ip))\n\n\n# A tibble: 2 × 5\n  starter     n mean_era mean_velocity mean_ip\n  &lt;lgl&gt;   &lt;int&gt;    &lt;dbl&gt;         &lt;dbl&gt;   &lt;dbl&gt;\n1 FALSE      13     4.81          91.3    122 \n2 TRUE      865     4.06          92.3    150.\n\n\nCode\npitchers |&gt;\n  group_by(shortened_season) |&gt;\n  summarize(n = n(), mean_era = mean(p_era))\n\n\n# A tibble: 2 × 3\n  shortened_season     n mean_era\n  &lt;lgl&gt;            &lt;int&gt;    &lt;dbl&gt;\n1 FALSE              777     4.08\n2 TRUE               101     4.05\n\n\n\n\n\n\n\n\nNoteReflection\n\n\n\n\nOnly 13 of 878 rows are mostly relievers (fewer than half their games as starts), so there are too few to compare them with starters.\nThe shortened 2020 season has about the same average ERA (about 4.05) as the other seasons (about 4.08), but its pitchers have fewer innings, so single-season numbers are noisier.\nThe 33 pitcher-seasons with no four-seam velocity (sinker and cutter pitchers) are why I used fastball_avg_speed, which covers all fastballs.",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Ben Beauvais</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ben Beauvais</span>"
     ]
   },
   {
@@ -234,40 +184,40 @@
     "text": "What this EDA answers and what is next\n\n\n\n\n\n\nNoteReflection\n\n\n\n\nAnswered: velocity has a weak negative relationship with ERA, strikeout percentage and whiff percentage are the strongest simple predictors, and observed ERA follows expected ERA closely but not exactly (pitchers beat their xERA by about 0.2 runs on average).\nNot answered: which metric matters most after controlling for the others, whether a pitcher’s ERA changes when his own velocity or strikeout rate changes from year to year, and whether beating xERA in one season carries over to the next.\nNext steps: fit a model with several predictors, look within pitchers across seasons (the same pitchers appear repeatedly), and test whether the outperformance of xERA persists.",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Ben Beauvais</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Ben Beauvais</span>"
     ]
   },
   {
     "objectID": "appx/proposal.html",
     "href": "appx/proposal.html",
-    "title": "Appendix A — Proposal- PM1",
+    "title": "Appendix A — Proposal",
     "section": "",
     "text": "Preliminary Project Details\nTitle: The Art of Pitching: An Examination of Various Predictors’ Effects on ERA Among MLB Pitchers\nTeam Members: Jack Brewer, Ben Beauvais.\nProject Description:\nPitchers are often told to chase certain metrics in order to improve their overall success (commonly measured in ERA). However, not everyone is told the same thing, leading to pitchers chasing a wide range of metrics such as velocity, spin-rate, command, and whiff rate. Not only are pitchers chasing different metrics, but they can also excel in these metrics without seeing improvements in ERA. The purpose of this project is to gain a better understanding of which metrics show a larger overall effect on ERA, thus giving pitchers a better idea of what they should be focusing on.\n2-3 Broad Research Questions\nInspiration:\nPotential Data Set:\nhttps://huggingface.co/datasets/michaelmallari/mlb-statcast-pitchers?",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal- PM1</span>"
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
     ]
   },
   {
     "objectID": "appx/proposal.html#preliminary-project-details",
     "href": "appx/proposal.html#preliminary-project-details",
-    "title": "Appendix A — Proposal- PM1",
+    "title": "Appendix A — Proposal",
     "section": "",
     "text": "What is the relationship between velocity and era?\nWhich metric is the best predictor of era?\nWhat is the relationship between expected and observed ERA?\n\n\n\nBoth of us were pitchers growing up, and are also pitchers here at Macalester on the baseball team. The inspiration for this project comes from a wealth of personal experience, as well as genuine interest in the topic.",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal- PM1</span>"
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
     ]
   },
   {
     "objectID": "appx/proposal.html#teamwork-details",
     "href": "appx/proposal.html#teamwork-details",
-    "title": "Appendix A — Proposal- PM1",
+    "title": "Appendix A — Proposal",
     "section": "Teamwork Details",
     "text": "Teamwork Details\nCommunication Plan:\n\nWe will communicate through Snapchat and GMail. We will aim to meet every Sunday from 2-4 pm. An appropriate response time for messages is 10 hours.\n\nTeammate Roles:\n\nBen will act as the point of contact for instructor/preceptor communication. Jack will act as the technical lead for the project. Since there are only two of us in the group, we will each be responsible for making sure our code is adhering to the style guide.\n\nConflict Resolution Plan:\n\nSince we are very good friends and rather like-minded, we do not anticipate any major conflict. However, if there is some sort of disagreement, we will try our best to deal with it amongst each other before taking it to the instructor.\n\nRough Implementation Plan:\n11/9- Preliminary Data Upload and Wrangling\n11/16 External Topic Research\n11/30 Data Visualization and Analysis\n12/7 Data Write Up\n12/14- Turn In",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal- PM1</span>"
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
     ]
   },
   {

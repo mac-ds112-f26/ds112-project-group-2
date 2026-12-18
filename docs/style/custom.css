@@ -99,5 +99,6 @@ a { color: var(--accent); }
 #quarto-sidebar .sidebar-item-text, #quarto-sidebar .sidebar-title { color: #fff; }
 #quarto-sidebar .sidebar-item-text.sidebar-link.active { color: #ff8a9b !important; }
 /* right-hand "On this page" TOC stays on the cream page background */
-#quarto-margin-sidebar { background: transparent; }
+#quarto-margin-sidebar, #quarto-margin-sidebar.sidebar { background: transparent !important; }
+#quarto-margin-sidebar a, #quarto-margin-sidebar #toc-title { color: var(--main) !important; }
 #TOC .nav-link.active, #TOC a.active { color: var(--accent) !important; border-left-color: var(--accent) !important; }
